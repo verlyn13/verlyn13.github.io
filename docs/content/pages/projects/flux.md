@@ -4,8 +4,8 @@ type: page
 source_file: projects/flux.html
 source_selector: main
 route: /projects/flux.html
-content_hash: 49c06b1af654f91b349ccb5647a09177c95a9ed199bb966bb0545fa197f0ee7a
-html_hash: 14b341ad27a2da8a068387f5b8e3257e395a4491c91cea16997d19b3e50a33ee
+content_hash: 8cce244c87bd5ff5df7da2d6cf747c351cf310ef1448f1b2aa9eac6749282bbf
+html_hash: 6cfb30a6190f7c61502761b409092bffa62adefc15d47a988a363ce0943abcc4
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -13,7 +13,7 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 
 ← Back to work
 
-[Evidence](/#work) · ML Control Planes
+[Work](/projects/) · ML Control Planes
 
 # Flux
 

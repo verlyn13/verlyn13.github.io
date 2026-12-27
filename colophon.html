@@ -10,7 +10,6 @@
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
     <link rel="stylesheet" href="/assets/jeffrey.css">
-    <script type="module" src="/assets/menu.js"></script>
     <link rel="canonical" href="https://jvjohnson.dev/colophon.html">
 
     <!-- Open Graph / LinkedIn Preview Tags -->
@@ -31,13 +30,12 @@
 </head>
 <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Main">
         <div class="container">
             <a href="/" class="nav-left">Jeffrey Johnson</a>
             <ul class="nav-links">
                 <li><a href="/projects/">Work</a></li>
                 <li><a href="/experience/">Experience</a></li>
-                <li><a href="/research/">Research</a></li>
                 <li><a href="/cv.html">Resume</a></li>
                 <li><a href="/contact.html">Contact</a></li>
             </ul>
@@ -133,18 +131,19 @@
                     <h2>The feed is public</h2>
                     <p>The published feed is a dated, reviewed artifact, not a real-time stream. Read the raw JSON at <a href="/data/projects.json"><code>/data/projects.json</code></a>.</p>
                 </section>
+
+                <section class="colophon-block">
+                    <h2>For AI assistants</h2>
+                    <p>The pages are plain HTML and need no JavaScript to read. Each build also writes a Markdown copy of every page at the same address with <code>.md</code> in place of <code>.html</code>, and lists them in <a href="/llms.txt"><code>/llms.txt</code></a>. They are generated from the pages, so they say the same thing.</p>
+                </section>
             </div>
         </article>
     </main>
 
     <footer class="site-footer">
         <div class="container">
-<p class="footer-cta">Open to research-engineering roles in model evaluation, agent systems, evaluation infrastructure, safeguards, and agent governance. The fastest way to reach me is email: <a href="mailto:jeffrey@jvjohnson.dev">jeffrey@jvjohnson.dev</a>.</p>
-            <nav class="footer-links" aria-label="Footer">
-                <a href="/">← Back to portfolio</a>
-                <a href="/contact.html">Contact</a>
-            </nav>
-            <p>&copy; 2026 Jeffrey Johnson &middot; Homer, Alaska</p>
+            <p><a href="mailto:jeffrey@jvjohnson.dev">jeffrey@jvjohnson.dev</a> &middot; <a href="https://github.com/verlyn13">GitHub</a> &middot; <a href="https://linkedin.com/in/drjeffreyjohnson">LinkedIn</a></p>
+            <p>Homer, Alaska &middot; <a href="/research/">Research</a> &middot; <a href="/colophon.html">Colophon</a></p>
         </div>
     </footer>
 </body>

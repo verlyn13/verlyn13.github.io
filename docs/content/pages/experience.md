@@ -4,8 +4,8 @@ type: page
 source_file: experience/index.html
 source_selector: main
 route: /experience/
-content_hash: 257f90c32b68e54267e5b7004027d8874a1bae162331a5cdfc01ea0f68f330ad
-html_hash: 26b5a3810ebbd6fc3211fc9f57307283453ef3c106af5cfd157b08de063d438c
+content_hash: cb154eb2c59f1e67a88f14ca9528442b15e26f47155e4a8ed6f39dc014d61663
+html_hash: 59963a2a06cf5c4a22fc6847a26e25cb19be5119ec7547db0d36a84c5cff0462
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -47,25 +47,19 @@ Unpaid, self-directed projects outside faculty employment
 
 Model evaluation, agent systems, infrastructure, and mobile/native application work, with maturity stated per project.
 
-### Current Evidence
+### Current projects
 
-Agentic-Coding Evaluation Lab
+[AI Suite](/projects/ai-suite.html)
 
-Fail-closed evaluation contracts with separate-verifier recomputation and a synthetic `NOT_EVALUABLE` refusal when evidence is incomplete.
+Supervises coding agents and records what each one changed, what it cost and whether the tests passed.
 
-Evaluation
+[ScopeCam](/projects/scopecam.html)
 
-Governance and agent-control architecture
+Android app for USB microscope cameras. A third version is with a friend's small business, awaiting feedback.
 
-Bounded authority, evidence-preserving delegation, policy-as-code, safe refusal, and tested admission prototypes in an anonymized private case study.
+[A governance experiment](/projects/governance-agent-control.html)
 
-Agent governance
-
-Budget Triage
-
-Financial evidence workbench with provenance, exact monetary semantics, tenant isolation, and fail-closed human review. A [sanitized public source snapshot](https://github.com/jefahnierocks/budget-triage) is available; active development remains private. Its synthetic known-answer result remains incomplete and uncertified.
-
-Applied system
+Rules for people and AI agents turned into checks that run. Partly operating, partly prototype.
 
 ### Tools used across projects
 
@@ -74,12 +68,6 @@ Applied system
 **Working:** Kotlin, C/C++, React, Android/JNI, Docker, Cloudflare Workers, OpenTofu, OPA/Rego, and OpenTelemetry.
 
 **Project-specific:** Rust/WebAssembly, Go, USB/UVC, Redis, and native build toolchains.
-
-### Current work
-
-Current work brings mathematical reasoning into model evaluation and agent systems: evaluation contracts, separate-verifier recomputation, evidence-first audit, typed authority boundaries, and policy-as-code. Applied-statistics publication work and native Android/USB systems engineering remain supporting evidence for that practice.
-
-The throughline is sustained work across teaching, mathematics, software, and infrastructure, with increasing responsibility for the systems and evidence behind each result.
 
 ## International
 

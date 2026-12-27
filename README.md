@@ -1,32 +1,7 @@
-# jvjohnson.dev — Model evaluation and agent systems portfolio
+# jvjohnson.dev
 
-**Jeffrey V. Johnson, Ph.D.** builds infrastructure for model evaluation and agent systems.
-
-I build software and development infrastructure for reliable agent-assisted work. My focus is clear
-specifications, explicit permissions, reproducible environments, automated checks, and evidence that
-can be reviewed. My projects span native applications, data pipelines, web software, and evaluation tools. I define
-tasks, guide and review agent-assisted implementation, investigate failures, and check whether the
-evidence supports the result. This is independent, unpaid engineering work alongside a full-time
-faculty appointment. I am seeking research engineering and systems work with meaningful ownership
-on a specialized team.
-
-Live site: <https://jvjohnson.dev>
-
-## What the site emphasizes
-
-The recruiter-facing first layer presents the foundation and its public implementation evidence:
-
-- **Host Capability Substrate** — typed capabilities, execution contexts, policy evidence, approvals,
-  leases, audits, and bounded authorization;
-- **Governance and agent-control architecture** — bounded authority, evidence-preserving delegation,
-  reproducible environments, policy controls, deterministic gates, and safe escalation; and
-- **Agentic Architecture Audit** — independent conformance and drift verification against explicit
-  specifications.
-
-Agentic-Coding Evaluation Lab, Budget Triage, ScopeCam, data-cleaning pipelines, Dicee, and other
-applications are presented as proving grounds for the method. AI tools remain instruments inside the
-system, not the identity or source of quality. Academic experience, publications, applied statistics,
-teaching, and earlier systems work remain available as relevant background.
+Personal site of Jeffrey V. Johnson, a math professor in Homer, Alaska. It says who I am, shows the
+projects worth reading first, and has a resume. Live at <https://jvjohnson.dev>.
 
 ## Architecture
 
@@ -38,8 +13,9 @@ The site intentionally stays small:
 - one shared component stylesheet, `assets/jeffrey.css`;
 - DTCG token sources compiled into `assets/tokens.generated.css`;
 - build-time project-feed rendering with no client-side feed application; and
-- three sanctioned browser scripts: `assets/menu.js` for navigation, `assets/copy-md.js` for
-  copy-as-Markdown actions, and `assets/experience.js` for the keyboard-accessible timeline.
+- two browser scripts: `assets/copy-md.js` for the resume copy button and `assets/experience.js` for the
+  keyboard-accessible timeline; and
+- Markdown copies of every page, `sitemap.xml` and `llms.txt`, generated from the built HTML.
 
 ## Evidence and privacy boundaries
 

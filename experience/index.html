@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<!-- source: timeline-component-spec.md; refreshed: 2026-05-25 -->
+<!-- source: timeline-component-spec.md; refreshed: 2026-12-27 -->
 <!-- source: ACTIVE-PROJECTS-PORTFOLIO.md; refreshed: 2026-09-12 -->
 <!-- source: CV-COMPREHENSIVE-EXTRACT.md; refreshed: 2026-09-12 -->
 <!-- source: TEACHING-INVENTORY.md; refreshed: 2026-09-12 -->
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Jeffrey Johnson's career journey from mathematics and teaching to evaluations, agent governance, and systems engineering.">
+  <meta name="description" content="Jeffrey Johnson's path from farm work and Linux servers through mathematics, the Peace Corps and teaching to building software with AI agents.">
 
   <title>Experience | Jeffrey Johnson</title>
 
@@ -16,14 +16,13 @@
   <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/jeffrey.css">
-  <script type="module" src="/assets/menu.js"></script>
   <script type="module" src="/assets/experience.js"></script>
 
     <link rel="canonical" href="https://jvjohnson.dev/experience/">
 
     <!-- Open Graph / LinkedIn Preview Tags -->
     <meta property="og:title" content="Experience | Jeffrey V. Johnson, Ph.D.">
-    <meta property="og:description" content="A career journey from mathematics and teaching to evaluations, agent governance, and systems engineering.">
+    <meta property="og:description" content="Jeffrey Johnson's path from farm work and Linux servers through mathematics, the Peace Corps and teaching to building software with AI agents.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jvjohnson.dev/experience/">
     <meta property="og:site_name" content="jvjohnson.dev">
@@ -33,7 +32,7 @@
     <meta property="og:image:alt" content="Jeffrey V. Johnson portfolio">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Experience | Jeffrey V. Johnson, Ph.D.">
-    <meta name="twitter:description" content="A career journey from mathematics and teaching to evaluations, agent governance, and systems engineering.">
+    <meta name="twitter:description" content="Jeffrey Johnson's path from farm work and Linux servers through mathematics, the Peace Corps and teaching to building software with AI agents.">
     <meta name="twitter:image" content="https://jvjohnson.dev/og-default.png">
     <meta name="twitter:image:alt" content="Jeffrey V. Johnson portfolio">
 </head>
@@ -45,18 +44,17 @@
        SITE NAVIGATION
        ============================================ -->
 
-  <nav class="site-nav">
-    <div class="container">
-      <a href="/" class="nav-left">Jeffrey Johnson</a>
-      <ul class="nav-links">
-        <li><a href="/projects/">Work</a></li>
-        <li><a href="/experience/" class="active">Experience</a></li>
-        <li><a href="/research/">Research</a></li>
-        <li><a href="/cv.html">Resume</a></li>
-        <li><a href="/contact.html">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
+    <nav class="site-nav" aria-label="Main">
+        <div class="container">
+            <a href="/" class="nav-left">Jeffrey Johnson</a>
+            <ul class="nav-links">
+                <li><a href="/projects/">Work</a></li>
+                <li><a href="/experience/" class="active" aria-current="page">Experience</a></li>
+                <li><a href="/cv.html">Resume</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
 
   <main id="main-content">
 
@@ -200,32 +198,30 @@
 
         <!-- Projects Card -->
         <div class="bento-card">
-          <h3 class="bento-card__title">Current Evidence</h3>
+          <h3 class="bento-card__title">Current projects</h3>
           <div class="bento-card__content">
 
             <div class="project">
               <div>
-                <p class="project__name">Agentic-Coding Evaluation Lab</p>
-                <p class="project__desc">Fail-closed evaluation contracts with separate-verifier recomputation and a synthetic <code>NOT_EVALUABLE</code> refusal when evidence is incomplete.</p>
+                <p class="project__name"><a href="/projects/ai-suite.html">AI Suite</a></p>
+                <p class="project__desc">Supervises coding agents and records what each one changed, what it cost and whether the tests passed.</p>
               </div>
-              <span class="category-label">Evaluation</span>
             </div>
 
             <div class="project">
               <div>
-                <p class="project__name">Governance and agent-control architecture</p>
-                <p class="project__desc">Bounded authority, evidence-preserving delegation, policy-as-code, safe refusal, and tested admission prototypes in an anonymized private case study.</p>
+                <p class="project__name"><a href="/projects/scopecam.html">ScopeCam</a></p>
+                <p class="project__desc">Android app for USB microscope cameras. A third version is with a friend's small business, awaiting feedback.</p>
               </div>
-              <span class="category-label">Agent governance</span>
             </div>
 
             <div class="project">
               <div>
-                <p class="project__name">Budget Triage</p>
-                <p class="project__desc">Financial evidence workbench with provenance, exact monetary semantics, tenant isolation, and fail-closed human review. A <a href="https://github.com/jefahnierocks/budget-triage">sanitized public source snapshot</a> is available; active development remains private. Its synthetic known-answer result remains incomplete and uncertified.</p>
+                <p class="project__name"><a href="/projects/governance-agent-control.html">A governance experiment</a></p>
+                <p class="project__desc">Rules for people and AI agents turned into checks that run. Partly operating, partly prototype.</p>
               </div>
-              <span class="category-label">Applied system</span>
             </div>
+
 
           </div>
         </div>
@@ -237,24 +233,6 @@
             <p><strong>Primary:</strong> Python, TypeScript, SQL, Bash, PostgreSQL, Git, and CI.</p>
             <p><strong>Working:</strong> Kotlin, C/C++, React, Android/JNI, Docker, Cloudflare Workers, OpenTofu, OPA/Rego, and OpenTelemetry.</p>
             <p><strong>Project-specific:</strong> Rust/WebAssembly, Go, USB/UVC, Redis, and native build toolchains.</p>
-          </div>
-        </div>
-
-        <!-- Narrative Card -->
-        <div class="bento-card bento-grid__item--wide">
-          <h3 class="bento-card__title">Current work</h3>
-          <div class="bento-card__content">
-            <p>
-              Current work brings mathematical reasoning into model evaluation and agent systems:
-              evaluation contracts, separate-verifier recomputation, evidence-first audit, typed authority
-              boundaries, and policy-as-code. Applied-statistics publication work and native
-              Android/USB systems engineering remain supporting evidence for that practice.
-            </p>
-            <p class="convergence-summary">
-              The throughline is sustained work across teaching, mathematics, software, and
-              infrastructure, with increasing responsibility for the systems and evidence behind
-              each result.
-            </p>
           </div>
         </div>
 
@@ -475,16 +453,12 @@
        FOOTER
        ============================================ -->
 
-  <footer class="site-footer">
-    <div class="container">
-<p class="footer-cta">Open to research-engineering roles in model evaluation, agent systems, evaluation infrastructure, safeguards, and agent governance. The fastest way to reach me is email: <a href="mailto:jeffrey@jvjohnson.dev">jeffrey@jvjohnson.dev</a>.</p>
-      <nav class="footer-links" aria-label="Footer">
-        <a href="/">← Back to portfolio</a>
-        <a href="/contact.html">Contact</a>
-      </nav>
-      <p>&copy; 2026 Jeffrey Johnson &middot; Homer, Alaska &middot; <a href="/colophon.html">Colophon</a></p>
-    </div>
-  </footer>
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="mailto:jeffrey@jvjohnson.dev">jeffrey@jvjohnson.dev</a> &middot; <a href="https://github.com/verlyn13">GitHub</a> &middot; <a href="https://linkedin.com/in/drjeffreyjohnson">LinkedIn</a></p>
+            <p>Homer, Alaska &middot; <a href="/research/">Research</a> &middot; <a href="/colophon.html">Colophon</a></p>
+        </div>
+    </footer>
 
 
   <!-- ============================================

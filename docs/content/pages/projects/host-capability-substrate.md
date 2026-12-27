@@ -4,8 +4,8 @@ type: page
 source_file: projects/host-capability-substrate.html
 source_selector: main
 route: /projects/host-capability-substrate.html
-content_hash: 85ea538fce47beb8d1d502e0ab120806062b3e1abcb79fd6e9221862b30ba9ff
-html_hash: abd76e4195658c83e259c279ed4fe171deece1e9fdc604b308e7f39b564f3282
+content_hash: 1455a8ffbc91ab089a2eebce8b2766acd7f0846ffdfb3ab20ab6c64361bb2819
+html_hash: c36abfbead12ac92b36bdede3b88bd021900b5b37744359223b4dfd4389ef78e
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -13,7 +13,7 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 
 ← Back to work
 
-[Evidence](/#work) · Public implementation
+[Work](/projects/) · Public implementation
 
 # Host Capability Substrate
 

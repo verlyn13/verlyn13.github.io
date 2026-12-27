@@ -4,8 +4,8 @@ type: page
 source_file: projects/scopecam.html
 source_selector: main
 route: /projects/scopecam.html
-content_hash: 3baf44bfacfb6ee26d1198ca85350927a72a574fd8a18f65ccf64bdf347a0251
-html_hash: 377cc2f9be461d5c4cd72e75ee0e87441279275bb91537ce8323afaa815507dd
+content_hash: 21843c0139a76f64f719dc061d36dc529174fd637ee97afc1e1de202e5d1f2db
+html_hash: 6ef59015fe7b5894fe9f521d838e2965c609b857c6f51d07f1c9bdf5ce9377a5
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -13,21 +13,21 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 
 ← Back to work
 
-[Evidence](/#work) · Native Android and physical-device engineering
+[Work](/projects/) · Native Android and physical-device engineering
 
 # ScopeCam
 
 Private Android UVC microscope application
 
-Client-delivered alpha · Current app 0.1.1-alpha
+Third version, awaiting feedback
 
 ## Summary
 
 ScopeCam is a private proprietary Android application and multi-module camera runtime for UVC USB microscope cameras. It combines a Jetpack Compose interface, Kotlin orchestration, and a C++/JNI camera engine.
 
-## Strongest proof
+## Where it stands
 
-A signed `0.1-alpha` client build was delivered on 2026-06-09. Physical-device testing also verified recovery from a camera-replug deadlock without a new application-not-responding failure.
+Testing on a physical device verified recovery from a camera-replug deadlock without a new application-not-responding failure. I built the app for a friend whose small business planned to use it with customers. The first signed build went out in June 2026, and a third version is with him now. I am waiting for his feedback.
 
 ## Technical decision
 
@@ -65,7 +65,7 @@ A repository operating contract separates source validation from physical-device
 - Cross-boundary concurrency and teardown debugging.
 - Specification-driven, cross-tool agent workflows with evidence-preserving handbacks.
 - Evidence-oriented diagnostics and device verification.
-- Client delivery with explicit compatibility and maturity boundaries.
+- Staying with one real user's problem across three versions.
 
 ## Interested in this work?
 

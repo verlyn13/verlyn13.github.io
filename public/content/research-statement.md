@@ -83,9 +83,9 @@ development remains private.
 engineering discipline to Android/Kotlin/C++ hardware integration. Camera
 capture, native rendering, USB lifecycle, persistence, and diagnostics meet at
 the managed/native boundary. A camera-replug deadlock investigation led to
-bounded recovery with an explicit resource-leak tradeoff after timeout. A signed
-client alpha was delivered in June 2026; broader device acceptance and release
-remain open.
+bounded recovery with an explicit resource-leak tradeoff after timeout. A third
+version is with a friend's small business, awaiting feedback; broader release
+remains open.
 
 Email Corpus provides experience with a private data pipeline: canonical
 records and validators, resumable transformations, lineage, holdout isolation,
@@ -107,15 +107,11 @@ productivity, reliability, or outcome quality remains a question to test.
 
 ## Upstream contribution
 
-On September 10, 2026, I submitted a Python reliability correction to
-[Inspect Scout](https://github.com/meridianlabs-ai/inspect_scout/pull/632) for
-provider-error diagnostics lost between spawned workers and the parent process.
-The proposed change includes baseline-versus-patch regression evidence and
-checks for worker execution, parent-visible diagnostics, cleanup, and
-cancellation. I responded to maintainer scope feedback with further validation
-and a proposal to narrow the change. As of September 12, it remains under review,
-awaiting the maintainer's response; merge and successful Linux CI remain
-unestablished.
+My Python correction to
+[Inspect Scout](https://github.com/meridianlabs-ai/inspect_scout/pull/632)
+preserves provider-error details, such as HTTP status and request ID, that were
+lost between worker processes and the parent process. I narrowed the change at
+the maintainers' request, and they reviewed and merged it.
 
 ## Mathematical and collaborative foundation
 

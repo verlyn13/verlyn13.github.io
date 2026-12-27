@@ -4,53 +4,37 @@ type: page
 source_file: index.html
 source_selector: main
 route: /
-content_hash: 77dc0850ff49842b6d33375e36c2be28fe28ce61dd806cf8217de3179d7372e6
-html_hash: d40e50e20385f42e8ba292d8c3dc358eb2c835713deffabe64c61243c8ccfe8a
+content_hash: f49620beb46cec9994025554f8555a9c00d0949ed62f58eacb2edb4aad36ab9c
+html_hash: 85a950bb9cde570e333c566dc2b686db56f4629a659055a1e7c506e8d0027a4c
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
 ---
 
-# Jeffrey V. Johnson, Ph.D.
+# Jeffrey V. Johnson
 
-Building infrastructure for model evaluation and agent systems
+I’m a math professor who has been tinkering with computers on my own for a long time. Teaching has been pulling me further into it: as education technology changes, keeping my courses running well for students has become a lot like software engineering. These days I spend much of my time working with AI tools and figuring out when you can trust what they produce. I’m ready to put that side of my work to fuller use.
 
-I build software and development infrastructure for reliable agent-assisted work, from native applications and data pipelines to web systems and evaluation tools.
+The first big project outside teaching was an Android app for USB microscopes. ChatGPT came out while I was building the early prototype by hand, and the way I worked changed from there. Most of my projects are now built with AI agents, and the interesting part has become everything around the code: what the agent is allowed to do, what it costs, and how anyone can tell whether the result is right.
 
-I define tasks, guide and review agent-assisted implementation, investigate failures, and check whether the evidence supports the result.
+## Work
 
-**Seeking research engineering and systems work with meaningful ownership on a specialized team.**
+Independent projects, built alongside a full-time faculty job. Each page says what is finished and what isn’t.
 
-Tenured associate professor of mathematics, Kenai Peninsula College/UAA · Homer, Alaska
+- [AI Suite](/projects/ai-suite.html) My setup for supervising coding agents. It saves what each one changed, what it cost and whether the tests passed. It once caught a grader failing two good repairs because of the grader’s own import error.
+- [ScopeCam](/projects/scopecam.html) An Android app for USB microscope cameras, in Kotlin and C++. One hard bug was a freeze when the camera was unplugged and plugged back in. A third version is with a friend’s small business, and I’m waiting for feedback.
+- [Inspect Scout fix](https://github.com/meridianlabs-ai/inspect_scout/pull/632) A merged contribution to an open-source tool for analyzing AI agent transcripts. When a worker process fails, the provider’s error details now reach the person running the scan.
+- [A governance experiment](/projects/governance-agent-control.html) What changes when the rules for people and AI agents become checks that run. Some of the checks operate today, and others are still prototypes.
+- [Dicee](/projects/dicee.html) A multiplayer dice game made for my family, with a Rust rules engine. It’s live, and [anyone can play](https://dicee.games/).
 
-Resume →
+[All projects](/projects/)
 
-Selected work ↓
+## Background
 
-Contact →
+I have a Ph.D. in mathematics from the University of Montana and have taught in Montana, Cairo and Alaska, where I’m a tenured associate professor at Kenai Peninsula College, part of the University of Alaska Anchorage. I led the statistical analysis for a [published study](/research/) of walking speed in 1,593 children. Earlier I was a Peace Corps volunteer in South Africa, and I’ve been running Linux machines since the late 1990s.
 
-## Selected work
+More detail: [experience](/experience/), [research and publications](/research/), [resume](/cv.html).
 
-Independent, unpaid projects developed alongside my faculty appointment. The code and case studies show what I built, how I investigated failures, and what the evidence establishes.
+## Contact
 
-- **Host Capability Substrate** TypeScript prototype for defining what agents may do and recording evidence behind authorization decisions. Public schemas and automated architecture checks make the design inspectable. [Examine the public implementation →](/projects/host-capability-substrate.html)
-- **ScopeCam** Android microscope application spanning Kotlin, Compose, C++, JNI, and USB camera integration. Built capture and media workflows and diagnosed a camera-replug deadlock across the managed/native boundary. Signed client alpha delivered in June 2026; source is private and recovery retains a resource-leak tradeoff after timeout. [Read the native engineering case study →](/projects/scopecam.html)
-- **Budget Triage** Financial evidence workbench with exact monetary handling, provenance, tenant isolation, and human review. A public source snapshot is available; active development is private; the system is not deployed. [Review the workbench →](/projects/budget-triage.html)
-- **Agentic-Coding Evaluation Lab** Evaluation methodology and a separate verifier that checks whether experiment evidence supports a model-change decision. Public synthetic examples refuse a conclusion when evidence is missing; real-model results remain to be established. [Explore the method and evidence →](https://github.com/verlyn13/eval-lab-methodology)
-- **Dicee** Live multiplayer browser game using Rust/WebAssembly, SvelteKit, Cloudflare Durable Objects, and WebSockets, with public source and a live deployment. [Review the delivered system →](/projects/dicee.html)
-
-**Recent upstream contribution:** Submitted a Python correction for provider-error diagnostics lost between spawned workers and the parent process, with regression evidence for the proposed change. I responded to maintainer scope feedback with further validation on September 12, 2026. The PR remains under review, awaiting a reply. [Review the Inspect Scout pull request →](https://github.com/meridianlabs-ai/inspect_scout/pull/632)
-
-**More relevant work:** [Governance and agent-control architecture](/projects/governance-agent-control.html) · [Agentic Architecture Audit](https://github.com/verlyn13/agentic-architecture-audit) · [Full project index](/projects/)
-
-## Skills and background
-
-**Core tools:** Python, TypeScript, SQL/PostgreSQL, Kotlin, C/C++, JSON Schema, Zod, OPA/Rego, Docker, GitHub Actions, Cloudflare, Linux, and macOS.
-
-**Background:** Ph.D. in Mathematical Sciences; university teaching in the United States and Egypt; led statistical analysis for a published study of 1,593 children and adolescents. Earlier service includes Peace Corps education work in South Africa.
-
-Experience →
-
-Research →
-
-Full resume →
+I’m interested in work on how people put AI to use: designing workflows, managing cost, testing results, or research on any of those. Email is best: [jeffrey@jvjohnson.dev](mailto:jeffrey@jvjohnson.dev).

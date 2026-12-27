@@ -136,6 +136,25 @@ function renderList(node, ordered, depth) {
   return lines.join('\n')
 }
 
+function renderTable(node) {
+  const rows = []
+  const visit = (parent) => {
+    for (const child of parent.childNodes ?? []) {
+      if (child.tagName === 'tr') {
+        rows.push(
+          (child.childNodes ?? [])
+            .filter((cell) => cell.tagName === 'th' || cell.tagName === 'td')
+            .map((cell) => renderInline(cell).replace(/\|/g, '\\|')),
+        )
+      } else visit(child)
+    }
+  }
+  visit(node)
+  if (rows.length === 0) return ''
+  const [head, ...body] = rows
+  return [head, head.map(() => '---'), ...body].map((row) => `| ${row.join(' | ')} |`).join('\n')
+}
+
 function pushBlocks(node, blocks) {
   if (node.nodeName === '#comment') return
   if (node.nodeName === '#text') {
@@ -159,6 +178,11 @@ function pushBlocks(node, blocks) {
   if (tag === 'ul' || tag === 'ol') {
     const list = renderList(node, tag === 'ol', 0)
     if (list) blocks.push(list)
+    return
+  }
+  if (tag === 'table') {
+    const table = renderTable(node)
+    if (table) blocks.push(table)
     return
   }
   if (tag === 'blockquote') {

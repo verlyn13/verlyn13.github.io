@@ -4,8 +4,8 @@ type: page
 source_file: cv.html
 source_selector: main
 route: /cv.html
-content_hash: bef07a44b789541eefb85fe611f2767874415a7b3b8c3dfa5621559368498abf
-html_hash: e0287f44b30c0a8100e47136dcad583b35594ec21c737816490c1a05555ac694
+content_hash: 4b4b9fc801bb0ba641fe78204173a58bfe17cd3bbf86560600b656466c067be4
+html_hash: 41cbce48d94a5287bb98523674bae808830527d94f9b4b1481df8a7abd9e4895
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -13,7 +13,7 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 
 # Jeffrey V. Johnson, Ph.D.
 
-Building infrastructure for model evaluation and agent systems
+Mathematics professor building software with AI agents, and checking whether it works
 
 - Homer, Alaska
 - [jeffrey@jvjohnson.dev](mailto:jeffrey@jvjohnson.dev)
@@ -24,19 +24,26 @@ Resume actions
 
 Print / save PDF
 
-Copy for agents
+Copy as Markdown
 
-Markdown↓
-
-AI/ATS↓
+Download Markdown↓
 
 ## Summary
 
-Ph.D. mathematician and systems builder working across native applications, data pipelines, web systems, and agent infrastructure. Builds verification tools, investigates failures across system boundaries, and directs and reviews agent-assisted implementation. Combines that engineering practice with published mathematical and statistical research, university teaching, and large-course coordination. Seeking research engineering work with meaningful ownership on a specialized team.
+Tenured mathematics professor who has spent the past several years building software, increasingly with AI agents. The work covers a native Android app, a multiplayer game, data pipelines, and tools for supervising coding agents: what they may do, what they cost, and whether the result is right. Background in published mathematical and statistical research, university teaching, and coordinating large courses. Interested in work on AI workflow design, cost management, testing and evaluation, or related research.
 
 ## Agent-development infrastructure
 
 Independent, unpaid projects developed alongside a full-time faculty appointment, using coding agents in implementation and test development.
+
+### [AI Suite](/projects/ai-suite.html) : supervising coding agents and accounting for their work
+
+Python · TypeScript · SQL · shell · Private source, public case study
+
+- Built supervised jobs that save each agent's patch, test outcome and model usage separately, so a corrected grader can be rerun without paying for another generation.
+- Traced two failed repairs to an import error in the grader; both passed unchanged once it was fixed, and a deliberately broken control failed all four tests.
+- Reserved funds before each model request and reconciled six paid calls against reported usage and rates. Provider invoices were not checked.
+- Used by one person; not tested with a team.
 
 ### [Host Capability Substrate](/projects/host-capability-substrate.html) : typed capability and evidence contracts
 
@@ -91,7 +98,7 @@ Private Android · Kotlin · Jetpack Compose · C++20 · JNI/NDK · USB/UVC
 
 - Built a multi-module Android microscope application spanning Compose UI, Kotlin orchestration, a native C++ camera engine, USB lifecycle, persistence, diagnostics, and physical-device verification.
 - Diagnosed a camera-replug ANR across the JVM/native teardown boundary and implemented a device-verified recovery with the remaining leak tradeoff documented.
-- Delivered a signed client alpha in June 2026; the private product is not broadly released.
+- Delivered a first signed build in June 2026. A third version is with a friend's small business, awaiting feedback; the app is not broadly released.
 - Corrected a CI dependency gap that could report success after an upstream failure skipped the actual checks. Source change reviewed in September 2026.
 
 ### [Dicee](/projects/dicee.html) : representative delivered software
@@ -108,9 +115,9 @@ Rust · WebAssembly · SvelteKit · Cloudflare Durable Objects · WebSockets
 
 ## Upstream contribution
 
-### [Inspect Scout](https://github.com/meridianlabs-ai/inspect_scout/pull/632) : reliability correction under review
+### [Inspect Scout](https://github.com/meridianlabs-ai/inspect_scout/pull/632) : reliability correction, merged
 
-Submitted a Python correction for provider-error diagnostics lost between spawned workers and the parent process, with regression evidence for the proposed change. I responded to maintainer scope feedback with further validation on September 12, 2026. The PR remains under review, awaiting a reply.
+Python correction for provider-error details lost between worker processes and the parent process, so information such as HTTP status and request ID survives a failure. I narrowed the change at the maintainers' request, and they reviewed and merged it.
 
 ## Technical skills
 

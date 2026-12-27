@@ -1,60 +1,27 @@
-# Jeffrey V. Johnson, Ph.D.
+# Jeffrey V. Johnson
 
-**Building infrastructure for model evaluation and agent systems**
+I'm a math professor who has been tinkering with computers on my own for a long time. Teaching has been pulling me further into it: as education technology changes, keeping my courses running well for students has become a lot like software engineering. These days I spend much of my time working with AI tools and figuring out when you can trust what they produce. I'm ready to put that side of my work to fuller use.
 
-I build software and development infrastructure for reliable agent-assisted
-work: clear specifications, explicit permissions, reproducible environments,
-automated checks, and evidence that can be reviewed.
+The first big project outside teaching was an Android app for USB microscopes. Most of my projects are now built with AI agents, and the interesting part has become everything around the code: what the agent is allowed to do, what it costs, and how anyone can tell whether the result is right.
 
-My work includes Python verification tools, an Android microscope application,
-TypeScript data systems, and deployed web software. I define tasks, guide and
-review agent-assisted implementation, investigate failures, and check whether
-the evidence supports the result.
+## Selected work
 
-**Seeking research engineering and systems work with meaningful ownership on
-a specialized team.**
+- [AI Suite](https://jvjohnson.dev/projects/ai-suite.html): supervises coding agents and records what each one changed, what it cost and whether the tests passed. Private source, used by one person.
+- [ScopeCam](https://jvjohnson.dev/projects/scopecam.html): an Android app for USB microscope cameras, in Kotlin and C++. A third version is with a friend's small business, awaiting feedback.
+- [Inspect Scout fix](https://github.com/meridianlabs-ai/inspect_scout/pull/632): a merged open-source contribution that preserves provider error details when a worker process fails.
+- [A governance experiment](https://jvjohnson.dev/projects/governance-agent-control.html): rules for people and AI agents turned into checks that run. Partly operating, partly prototype.
+- [Dicee](https://jvjohnson.dev/projects/dicee.html): a live multiplayer dice game with a Rust rules engine.
 
-I am a tenured associate professor of mathematics at Kenai Peninsula
-College/UAA. My record includes mathematical research, statistical analysis for
-a published study of 1,593 children and adolescents, university teaching in the
-United States and Egypt, and Peace Corps service in South Africa. The engineering
-projects are independent, unpaid work developed alongside that faculty appointment.
+## Background
 
-## Selected evidence
+- Tenured associate professor of mathematics, Kenai Peninsula College, University of Alaska Anchorage
+- Ph.D. in Mathematical Sciences, University of Montana, 2013
+- Led the statistical analysis for a published study of 1,593 children and adolescents
+- University teaching in the United States and Egypt; Peace Corps service in South Africa
 
-- **Host Capability Substrate and Agentic Architecture Audit:** public typed
-  capability and authorization contracts, architecture checks, and Python
-  tooling that detects specification drift.
-  [Capability contracts](https://github.com/jefahnierocks/host-capability-substrate) |
-  [Audit tooling](https://github.com/verlyn13/agentic-architecture-audit).
-- **ScopeCam:** Android microscope development across camera capture, native
-  rendering, persistence, and debugging in Kotlin, JNI, and C++. A signed client
-  alpha was delivered in June 2026; broader release remains open.
-  [Engineering case study](https://jvjohnson.dev/projects/scopecam.html).
-- **Budget Triage:** document and data workflows with provenance, exact monetary
-  arithmetic, and human review. Public source snapshot; active development is
-  private, with financial certification and production operation unestablished.
-  [Source snapshot](https://github.com/jefahnierocks/budget-triage).
-- **Agentic-Coding Evaluation Lab:** public evaluation methodology and a separate
-  verifier that recomputes or refuses a synthetic result. Real-model performance
-  remains unestablished.
-  [Methodology and code](https://github.com/verlyn13/eval-lab-methodology).
-- **Inspect Scout:** submitted a Python reliability correction and responded to
-  maintainer scope feedback with further validation. Under review as of
-  September 12, 2026; merge and successful Linux CI remain unestablished.
-  [Submitted contribution](https://github.com/meridianlabs-ai/inspect_scout/pull/632).
-- **Dicee:** a deployed multiplayer browser game built with Rust/WebAssembly,
-  SvelteKit, Cloudflare Durable Objects, and WebSockets.
-  [Live game](https://dicee.games/).
-- **Teaching and coordination:** mathematics and statistics across three
-  institutions, introductory R instruction, and coordination of two statistics
-  lectures serving 480 students. These support technical communication and
-  collaboration alongside the engineering work.
+## Contact
 
-## Contact and profile
-
-- **Location:** Homer, Alaska
-- **Email:** jeffrey@jvjohnson.dev
-- **GitHub:** https://github.com/verlyn13
-- **LinkedIn:** https://linkedin.com/in/drjeffreyjohnson
-- **Site and resume:** https://jvjohnson.dev/cv.html
+- Email: jeffrey@jvjohnson.dev
+- GitHub: https://github.com/verlyn13
+- LinkedIn: https://linkedin.com/in/drjeffreyjohnson
+- Resume: https://jvjohnson.dev/cv.html

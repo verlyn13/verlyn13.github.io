@@ -9,7 +9,7 @@
     "tokens": "node build-tokens.mjs",
     "feed": "node build-feed.mjs",
     "prebuild": "npm run tokens && npm run feed",
-    "build": "vite build",
+    "build": "vite build && node scripts/build-discovery.mjs",
     "preview": "vite preview",
     "provenance": "node scripts/check-source-provenance.mjs",
     "lint": "biome check .",

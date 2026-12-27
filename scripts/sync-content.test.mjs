@@ -213,3 +213,13 @@ test('renderInlineHtml escapes structural chars and preserves apostrophes', () =
   assert.equal(renderInlineHtml('**x** and `y`'), '<strong>x</strong> and <code>y</code>')
   assert.equal(renderInlineHtml("Cloudflare's edge"), "Cloudflare's edge")
 })
+
+test('tables become Markdown tables with escaped pipes', () => {
+  const html =
+    '<main><table><thead><tr><th>Attempt</th><th>Result</th></tr></thead>' +
+    '<tbody><tr><td>First</td><td>a | b</td></tr></tbody></table></main>'
+  assert.equal(
+    htmlToMarkdown(html).body,
+    '| Attempt | Result |\n| --- | --- |\n| First | a \\| b |\n',
+  )
+})
