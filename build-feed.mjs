@@ -69,6 +69,8 @@ const FEATURED = [
 ]
 // Teaching and publications have their own pages (/experience/, /research/).
 const NOT_SOFTWARE = new Set(['course-taught', 'published-artifact'])
+// Retired from the site. The feed is owned upstream, so its entry is skipped here, not edited.
+const RETIRED = new Set(['host-capability-substrate'])
 
 function leakStrings() {
   const file = path.join(root, 'scripts/provenance-producers.json')
@@ -89,7 +91,7 @@ function item({ title, href, text, status, live }) {
 function otherProjects(model) {
   const featured = new Set(FEATURED.map((f) => f.feedId).filter(Boolean))
   return model.projects
-    .filter((p) => !featured.has(p.id) && !NOT_SOFTWARE.has(p.kind.key))
+    .filter((p) => !featured.has(p.id) && !RETIRED.has(p.id) && !NOT_SOFTWARE.has(p.kind.key))
     .sort((a, b) => a.title.localeCompare(b.title))
     .map((p) => ({
       title: p.title.split(' \u2014 ')[0],

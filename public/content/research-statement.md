@@ -53,20 +53,13 @@ helps make the work itself inspectable.
 
 ## Public implementation evidence
 
-[Host Capability Substrate](https://github.com/jefahnierocks/host-capability-substrate)
-models host capabilities, policy decisions, evidence provenance, and scoped
-authorization grants as typed objects. Public schemas and automated boundary
-checks establish implemented contracts and source conformance; they do not
-establish universal live runtime enforcement.
-
 [Agentic Architecture Audit](https://github.com/verlyn13/agentic-architecture-audit)
 combines a two-stage audit method with Python drift tooling and structured
 findings. It separates discovery from judgment, binds derived documents to
 specification content, and uses negative self-tests to check the verifier.
 
-Together, these projects turn written requirements into schemas, contracts,
-tests, and evidence. Source controls and runtime acceptance are assessed
-separately.
+It turns written requirements into schemas, tests, and evidence. Source controls
+and runtime acceptance are assessed separately.
 
 ## Applications and evaluation work
 
