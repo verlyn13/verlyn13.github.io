@@ -1,7 +1,7 @@
 import { readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { buildViewModel } from './scripts/feed-model.mjs'
+import { buildViewModel, hasForbiddenWord } from './scripts/feed-model.mjs'
 
 // Build-time templater for the project-intelligence body-of-work index (S1 overview + S2 index).
 // Renders the featured projects and the feed-model view model into projects/index.html, a BUILD ARTIFACT (gitignored),
@@ -69,11 +69,13 @@ const FEATURED = [
 ]
 // Teaching and publications have their own pages (/experience/, /research/).
 const NOT_SOFTWARE = new Set(['course-taught', 'published-artifact'])
+// Retired from the site. The feed is owned upstream, so its entry is skipped here, not edited.
+const RETIRED = new Set(['host-capability-substrate'])
 
-function leakStrings() {
+function blockedWords() {
   const file = path.join(root, 'scripts/provenance-producers.json')
   const feed = JSON.parse(readFileSync(file, 'utf8')).find((p) => p.kind === 'feed')
-  return feed?.leakChecks?.forbidStrings ?? []
+  return feed?.leakChecks?.forbidWordHashes ?? []
 }
 
 function item({ title, href, text, status, live }) {
@@ -89,7 +91,7 @@ function item({ title, href, text, status, live }) {
 function otherProjects(model) {
   const featured = new Set(FEATURED.map((f) => f.feedId).filter(Boolean))
   return model.projects
-    .filter((p) => !featured.has(p.id) && !NOT_SOFTWARE.has(p.kind.key))
+    .filter((p) => !featured.has(p.id) && !RETIRED.has(p.id) && !NOT_SOFTWARE.has(p.kind.key))
     .sort((a, b) => a.title.localeCompare(b.title))
     .map((p) => ({
       title: p.title.split(' \u2014 ')[0],
@@ -192,10 +194,8 @@ ${otherProjects(model).map(item).join('\n')}
 function main() {
   const model = buildViewModel()
   const html = page(model)
-  for (const needle of leakStrings()) {
-    if (needle && html.includes(needle)) {
-      throw new Error(`feed leak gate: forbidden string "${needle}" present in generated ${OUT}`)
-    }
+  if (hasForbiddenWord(html, blockedWords())) {
+    throw new Error(`feed leak gate: forbidden word present in generated ${OUT}`)
   }
   writeFileSync(path.join(root, OUT), html)
   const summary = model.groups.map((g) => `${g.label} ${g.projects.length}`).join(' · ')

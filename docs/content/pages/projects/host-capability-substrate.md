@@ -4,8 +4,8 @@ type: page
 source_file: projects/host-capability-substrate.html
 source_selector: main
 route: /projects/host-capability-substrate.html
-content_hash: 1455a8ffbc91ab089a2eebce8b2766acd7f0846ffdfb3ab20ab6c64361bb2819
-html_hash: c36abfbead12ac92b36bdede3b88bd021900b5b37744359223b4dfd4389ef78e
+content_hash: 510ef5333499f78108300f1951c05a7a351a41b2e8f56ced71d5d1841fc175da
+html_hash: bb6cd0e8998740bb62a4f71d75611defc5db5a14f5cc8ef33e14058e485078cc
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -13,64 +13,14 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 
 ← Back to work
 
-[Work](/projects/) · Public implementation
+[Work](/projects/) · Compatibility page
 
-# Host Capability Substrate
+# Project page moved
 
-Typed capability, execution-context, authority, and evidence contracts
+This page has moved.
 
-Working public implementation
+## Continue to the work index
 
-## Summary
+The material previously at this address is organized under the Work index.
 
-Host Capability Substrate models the conditions under which work may occur on a local machine. It treats host facts, capabilities, operations, execution contexts, evidence, policy decisions, approvals, leases, audits, and authorization as typed objects instead of implicit shell access.
-
-## Strongest proof
-
-Evidence baseline: July 8, 2026. Test totals are approximate source counts from that review.
-
-- Typed ontology 46 Zod entity schemas Compiled into 67 generated JSON Schemas.
-- Verification About 500 tests Exercises schemas, execution contexts, policy decisions, evidence, audit records, and grants.
-- Governance 19 invariants · four rings Import boundaries preserve the direction of authority.
-- Merge-time gate A dozen static scanners Policy, boundary, secret, and schema-drift checks run together.
-
-[Inspect the public repository](https://github.com/jefahnierocks/host-capability-substrate)
-
-## Technical decision
-
-Zod types compile to portable JSON Schemas. Scoped, expiring grants bound authority, and layered imports preserve the direction of control. A composed CI gate checks policy, secrets, boundaries, and schema drift.
-
-## Current limit
-
-The public source and CI evidence demonstrate the typed model and enforced repository boundaries. They do not show universal host-level runtime enforcement.
-
-## Technical shape
-
-### Capability and evidence model
-
-- TypeScript and Zod define host facts, capabilities, operations, execution contexts, evidence, policy decisions, approvals, leases, audits, and authorization grants.
-- Generated JSON Schemas make the contracts portable and inspectable outside the TypeScript runtime.
-- Provenance-typed evidence, an authority hierarchy, and tamper-evident audit chains keep decisions attached to their basis.
-- Scoped, expiring grants express bounded authorization instead of permanent ambient access.
-
-### Governance as CI discipline
-
-- A 19-invariant implementation charter defines non-negotiable boundaries.
-- A four-ring architecture prevents higher-level workflows from becoming foundational authority.
-- The composed verification gate checks policy, imports, secrets, schemas, generated artifacts, and agent-contract identity.
-
-## What the work demonstrates
-
-- Type-driven systems design.
-- Host-level security and capability modeling.
-- Agent authority, execution-context, and evidence boundaries.
-- JSON Schema and Zod contract design.
-- Governance implemented as executable CI discipline.
-
-## Interested in this work?
-
-Explore the public implementation or get in touch to discuss host-level agent authority and typed governance.
-
-Email me about this →
-
-Public repository ↗
+[Open the Work index →](/projects/)

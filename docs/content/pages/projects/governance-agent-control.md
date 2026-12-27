@@ -4,8 +4,8 @@ type: page
 source_file: projects/governance-agent-control.html
 source_selector: main
 route: /projects/governance-agent-control.html
-content_hash: 6cf5a3a1adabaa7aeba1818c990bf11b419e4070133ba7f6fd3d82c0d45410dc
-html_hash: ebe95151939ab90646ade200af6985cc5ed61e8e18a389e6518f675cab22c2bd
+content_hash: 1767e0c03c108b9006f75a5adaee0158a55ff033f2b5b869a8332600f4320d81
+html_hash: 794daaca401f21ff4e3aec1bf97d1d87cf1e7a33b562d05c3df932cc6809ff63
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -27,7 +27,7 @@ An anonymized governance architecture for agent-assisted work across repositorie
 
 ## Strongest proof
 
-Selected managed-workstation, policy-as-code, infrastructure, validation, and scheduled drift-detection controls operate today. The case study itself is anonymized, but two parts of the wider approach are public and can be read directly: [Host Capability Substrate](https://github.com/jefahnierocks/host-capability-substrate) is the typed capability layer, and [Agentic Architecture Audit](https://github.com/verlyn13/agentic-architecture-audit) is the specification and deterministic drift tooling.
+Selected managed-workstation, policy-as-code, infrastructure, validation, and scheduled drift-detection controls operate today. The case study itself is anonymized, but one part of the wider approach is public and can be read directly: [Agentic Architecture Audit](https://github.com/verlyn13/agentic-architecture-audit) is the specification and deterministic drift tooling.
 
 ## Technical decision
 
@@ -41,7 +41,7 @@ Identity and runtime-admission layers are tested prototypes, not organization-wi
 
 ### Bounded authority and delegation
 
-- Effective agent authority is modeled as the intersection of role mandate, host capability, and credential reach.
+- Effective agent authority is modeled as the intersection of role mandate, available capability, and credential reach.
 - Shared standards cross boundaries through explicit restatement, preserving local authority instead of relying on inherited context.
 - Structured handbacks preserve scope, evidence references, validation, unresolved risks, and the next responsible actor without carrying secret values.
 
@@ -56,7 +56,7 @@ Identity and runtime-admission layers are tested prototypes, not organization-wi
 
 - Managed human and agent shell modes keep tool resolution, environment activation, and provenance explicit.
 - Repository contracts are shared across coding agents and editors so tool choice does not redefine the specification.
-- Live workstation configuration remains a distinct authority from the typed capability substrate; one describes and governs host action, while the other owns the actual shell and tool baseline.
+- Live workstation configuration remains a distinct authority from the typed capability model; one describes and governs host action, while the other owns the actual shell and tool baseline.
 
 ## What the work demonstrates
 
@@ -73,5 +73,3 @@ Happy to discuss the public-safe architecture, methods, and maturity boundaries 
 Email me about this →
 
 Audit specification and drift tooling ↗
-
-Host Capability Substrate ↗

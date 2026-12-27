@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -38,6 +39,14 @@ const UNKNOWN_KIND = { key: 'other', label: 'Other', order: KINDS.length }
 
 // Feed slug -> detail-page basename, where they differ (most match 1:1).
 const PAGE_ALIASES = { 'budget-triage-fintech': 'budget-triage' }
+
+// Leak gate. Blocked words are stored as SHA-256 hashes of their lowercase form, so the public
+// config doesn't publish the words it exists to keep out.
+export function hasForbiddenWord(text, hashes = []) {
+  const blocked = new Set(hashes)
+  const words = new Set(text.toLowerCase().match(/[a-z0-9]+/g))
+  return [...words].some((w) => blocked.has(createHash('sha256').update(w).digest('hex')))
+}
 
 export function readFeed(feedPath = FEED_PATH) {
   return JSON.parse(readFileSync(path.join(root, feedPath), 'utf8'))

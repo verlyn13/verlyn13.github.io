@@ -4,8 +4,8 @@ type: page
 source_file: research/index.html
 source_selector: main
 route: /research/
-content_hash: dfd03777967eaff543840ee72bb46cb64c272bf28bee422b7e59de57820b157d
-html_hash: 7c68652cf576e00ae1e3ab9c927dcfe2cfd1e5873a049eac5190f7ea637fb0b6
+content_hash: 7f66798229169fea68636c868b899df82ff95a9f56c4a34c627959c852900022
+html_hash: 2bf2fd2f0bfef377be3d1b45e2be1ace96e13f717d4cfcce0c72e49964e75393
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -28,7 +28,6 @@ My current work asks how agent-assisted development can produce results that rem
 
 ## Public methods and implementations
 
-- [Host Capability Substrate](https://github.com/jefahnierocks/host-capability-substrate): typed capability, authority, execution-context, and evidence contracts with generated JSON Schemas and CI checks.
 - [Agentic-Coding Evaluation Lab methodology](https://github.com/verlyn13/eval-lab-methodology): fail-closed evaluation contracts and a synthetic `NOT_EVALUABLE` result recomputed by a separate verifier in the same program.
 - [Agentic Architecture Audit](https://github.com/verlyn13/agentic-architecture-audit): a public specification and deterministic checks for testing whether agent-built systems conform to their declared architecture.
 

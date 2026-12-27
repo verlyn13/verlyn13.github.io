@@ -114,10 +114,3 @@ pages:
     route: /projects/symmetry-groups.html
     mode: pull_only
     two_way_regions: []
-  - id: page_the-nash-group
-    file: pages/projects/the-nash-group.md
-    source_file: projects/the-nash-group.html
-    source_selector: main
-    route: /projects/the-nash-group.html
-    mode: pull_only
-    two_way_regions: []

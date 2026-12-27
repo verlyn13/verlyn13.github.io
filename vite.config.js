@@ -56,7 +56,6 @@ export default defineConfig({
           import.meta.dirname,
           'projects/governance-agent-control.html',
         ),
-        'projects-the-nash-group': resolve(import.meta.dirname, 'projects/the-nash-group.html'),
         'projects-host-capability-substrate': resolve(
           import.meta.dirname,
           'projects/host-capability-substrate.html',
