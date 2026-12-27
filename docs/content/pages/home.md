@@ -4,8 +4,8 @@ type: page
 source_file: index.html
 source_selector: main
 route: /
-content_hash: 5ba4d39d5dade9b6b1203d55349e741ad57a87991cf6efdddb48e62d7f481b8c
-html_hash: 5b502586b150d1483ff0f4845fcb47de33437baf8f6a615100a2d56f6839d441
+content_hash: fe0c9c599699f8f23658c5d04e654119519b51c97f0a2a3b71a1b9d13a01476b
+html_hash: 08b974dc5bf1305c83762f329f58dfae81842477f5785204e7e416d8378afcc1
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -32,7 +32,7 @@ Independent projects, built alongside a full-time faculty job. Each page says wh
 
 ## Background
 
-I have a Ph.D. in mathematics from the University of Montana and have taught in Montana, Cairo and Alaska, where I’m a tenured associate professor at Kenai Peninsula College, part of the University of Alaska Anchorage. I led the statistical analysis for a [published study](/research/) of walking speed in 1,593 children. Earlier I was a Peace Corps volunteer in South Africa, and I’ve been running Linux machines since the late 1990s.
+I have a Ph.D. in mathematical sciences from the University of Montana and have taught in Montana, Cairo and Alaska, where I’m a tenured associate professor at Kenai Peninsula College, part of the University of Alaska Anchorage. I led the statistical analysis for a [published study](/research/) of walking speed in 1,593 children. Earlier I was a Peace Corps volunteer in South Africa, and I’ve been running Linux machines since the late 1990s.
 
 More detail: [experience](/experience/), [research and publications](/research/), [resume](/cv.html).
 
