@@ -52,7 +52,6 @@
             <div class="container">
                 <header class="resume-header">
                     <h1>Jeffrey V. Johnson, Ph.D.</h1>
-                    <p class="resume-identity">Mathematics professor building software with AI agents, and checking whether it works</p>
                     <ul class="resume-contact">
                         <li>Homer, Alaska</li>
                         <li><a href="mailto:jeffrey@jvjohnson.dev">jeffrey@jvjohnson.dev</a></li>
@@ -73,187 +72,92 @@
                 <div class="cv-content">
                     <section class="cv-block">
                         <h2>Summary</h2>
-                        <p>Tenured mathematics professor who has spent the past several years building software, increasingly with AI agents. The work covers a native Android app, a multiplayer game, data pipelines, and tools for supervising coding agents: what they may do, what they cost, and whether the result is right. Background in published mathematical and statistical research, university teaching, and coordinating large courses. Interested in work on AI workflow design, cost management, testing and evaluation, or related research.</p>
+                        <p>Mathematics professor whose teaching has come to involve a good deal of software work: interactive course sites, publishing tools and learning-system fixes. That grew alongside a long-running independent interest in software, now centered on checking the work of AI coding agents. The software projects below are independent, unpaid work done alongside a full-time faculty position, with much of the code written by AI agents under supervision.</p>
                     </section>
-
                     <section class="cv-block">
-                        <h2>Agent-development infrastructure</h2>
-                        <p>Independent, unpaid projects developed alongside a full-time faculty appointment, using coding agents in implementation and test development.</p>
-
+                        <h2>AI and evaluation work</h2>
                         <div class="resume-entry">
-                            <h3><a href="/projects/ai-suite.html">AI Suite</a> <span class="resume-entry__role">: supervising coding agents and accounting for their work</span></h3>
-                            <p class="resume-entry__stack">Python · TypeScript · SQL · shell · Private source, public case study</p>
+                            <h3><a href="/projects/ai-suite.html">AI Suite</a></h3>
+                            <p class="resume-entry__stack">Python and TypeScript · Private source</p>
                             <ul>
-                                <li>Built supervised jobs that save each agent's patch, test outcome and model usage separately, so a corrected grader can be rerun without paying for another generation.</li>
-                                <li>Traced two failed repairs to an import error in the grader; both passed unchanged once it was fixed, and a deliberately broken control failed all four tests.</li>
-                                <li>Reserved funds before each model request and reconciled six paid calls against reported usage and rates. Provider invoices were not checked.</li>
-                                <li>Used by one person; not tested with a team.</li>
+                                <li>Supervises coding agents, accounts for the cost of each attempt, and saves the patch, test outcome and model usage separately. Used by one person.</li>
+                                <li>Traced two failed grades to an import error in the grader. Both original repairs passed unchanged once it was fixed.</li>
+                                <li>Ran the same four tests on seven saved repairs from four models, with a deliberately broken control. The control failed and every repair passed, so the tests could not rank the models and no ranking was reported.</li>
                             </ul>
                         </div>
-
                         <div class="resume-entry">
-                            <h3><a href="/projects/host-capability-substrate.html">Host Capability Substrate</a> <span class="resume-entry__role">: typed capability and evidence contracts</span></h3>
-                            <p class="resume-entry__stack">TypeScript · Zod · JSON Schema · GitHub Actions · Public source</p>
+                            <h3><a href="https://github.com/verlyn13/eval-lab-methodology">Evaluation methodology</a></h3>
+                            <p class="resume-entry__stack">Python and Quarto · Public source</p>
                             <ul>
-                                <li>Built typed capability and evidence contracts with generated JSON Schemas and automated checks.</li>
-                                <li>Modeled host capabilities, operations, execution contexts, policy decisions, provenance-typed evidence, approvals, leases, audit chains, and scoped authorization grants.</li>
-                                <li>Defined architecture boundaries and a governance charter, with CI checks for policy, imports, secrets, and schema drift.</li>
-                                <li>The public repository demonstrates the typed model and source boundaries, not universal host-level runtime enforcement.</li>
+                                <li>Statistical and reporting tools for comparing coding agents, with a separate verifier that rejects missing, inconsistent or altered evidence. Published examples use synthetic data.</li>
                             </ul>
                         </div>
-
                         <div class="resume-entry">
-                            <h3><a href="https://github.com/verlyn13/agentic-architecture-audit" aria-label="Agentic Architecture Audit project on GitHub">Agentic Architecture Audit</a> <span class="resume-entry__role">: specification and drift checks for agent-operated codebases</span></h3>
-                            <p class="resume-entry__stack">Specification · JSON Schema · Python tooling · Public source</p>
+                            <h3><a href="https://github.com/meridianlabs-ai/inspect_scout/pull/632">Inspect Scout fix</a></h3>
+                            <p class="resume-entry__stack">Python · Merged pull request, September 2026</p>
                             <ul>
-                                <li>Authored a two-stage <code>audit-spec</code> that keeps evidence collection separate from judgment.</li>
-                                <li>Defined a structured review rubric, JSON output contracts, and a prioritization model based on severity, confidence, and weight.</li>
-                                <li>Built a Python drift linter that binds derived documentation to specification content, with negative self-tests in pre-commit and CI.</li>
-                            </ul>
-                        </div>
-
-                        <div class="resume-entry">
-                            <h3><a href="/projects/governance-agent-control.html">Governance and agent-control architecture</a> <span class="resume-entry__role">: federated authority for agent-assisted work</span></h3>
-                            <p class="resume-entry__stack">An anonymized private case study · OpenTofu · OPA/Rego · TypeScript · Cloudflare · Hetzner · Proxmox</p>
-                            <ul>
-                                <li>Designed a multi-repository architecture that separates human decision rights, agent permissions, identity and authorization, infrastructure enforcement, runtime admission, and repository-local authority.</li>
-                                <li>Modeled agent authority as the intersection of mandate, available capability, and credential reach, with structured, secret-free handbacks for human judgment or privileged work.</li>
-                                <li>Implemented selected controls including OPA/conftest plan rules, repository governance as code, Zero Trust infrastructure, and scheduled drift checks. The plan gate is workflow-level enforcement; it is not proven as a required status check across every repository.</li>
-                                <li>The July 15, 2026 review found selected controls operational; runtime admission was source-tested rather than deployed across the organization. This is a single-operator case study, not an enterprise-adoption claim.</li>
+                                <li>Carries provider error details from failed scan workers back to the parent process. Narrowed at the maintainers&rsquo; request, then merged. Coding-agent use was disclosed.</li>
+                                <li>Filed a <a href="https://github.com/UKGovernmentBEIS/inspect_ai/issues/5399">standalone reproduction</a> of a related bug in Inspect AI, which another contributor fixed.</li>
                             </ul>
                         </div>
                     </section>
-
                     <section class="cv-block">
-                        <h2>Selected applications and evaluations</h2>
-
-                        <div class="resume-entry">
-                            <h3><a href="https://github.com/verlyn13/eval-lab-methodology">Agentic-Coding Evaluation Lab</a> <span class="resume-entry__role">: fail-closed evaluation evidence</span></h3>
-                            <p class="resume-entry__stack">Public methodology and verification prototype · Python · Quarto · JSON contracts</p>
-                            <ul>
-                                <li>Built and published a model-evaluation methodology and verification prototype that preserves evidence and withholds a recommendation when scientific prerequisites are incomplete.</li>
-                                <li>Built a draft evidence contract and a separate verifier that recalculates a synthetic <code>NOT_EVALUABLE</code> outcome and rejects missing, inconsistent, or altered evidence.</li>
-                                <li>Current evidence covers framework behavior and synthetic conformance, not a powered real-model result or promotion recommendation.</li>
-                            </ul>
-                        </div>
-
-                        <div class="resume-entry">
-                            <h3><a href="/projects/budget-triage.html">Budget Triage</a> <span class="resume-entry__role">: financial evidence workbench</span></h3>
-                            <p class="resume-entry__stack">Public employer-facing source snapshot · active development private · Bun · TypeScript · Hono · PostgreSQL · not deployed</p>
-                            <ul>
-                                <li>Built a financial evidence workbench for statements, receipts, and connected-account data with deterministic-first processing and human review.</li>
-                                <li>Implemented exact monetary arithmetic, tenant-scoped atomic persistence, append-only decision records, authentication, Plaid, Infisical, and OpenTelemetry.</li>
-                                <li>Implemented context-specific data relationships with explicit transitions, tenant checks, database row locks, and stale-update protection.</li>
-                                <li>Diagnosed an authentication test that failed on database reuse, tracing the interaction between rollback and persistent audit records.</li>
-                                <li>Built a synthetic known-answer and service-observation harness. The July 15, 2026 review recorded 6 passing and 9 pending assertions, an incomplete and uncertified result.</li>
-                                <li>Published a sanitized, MIT-licensed source snapshot for employer review on 2026-07-21. Active development remains private; publication is not deployment or an open contribution surface. <a href="https://github.com/jefahnierocks/budget-triage">Explore the public source.</a></li>
-                            </ul>
-                        </div>
-
-                        <div class="resume-entry">
-                            <h3><a href="/projects/scopecam.html">ScopeCam</a> <span class="resume-entry__role">: native Android UVC camera application</span></h3>
-                            <p class="resume-entry__stack">Private Android · Kotlin · Jetpack Compose · C++20 · JNI/NDK · USB/UVC</p>
-                            <ul>
-                                <li>Built a multi-module Android microscope application spanning Compose UI, Kotlin orchestration, a native C++ camera engine, USB lifecycle, persistence, diagnostics, and physical-device verification.</li>
-                                <li>Diagnosed a camera-replug ANR across the JVM/native teardown boundary and implemented a device-verified recovery with the remaining leak tradeoff documented.</li>
-                                <li>Delivered a first signed build in June 2026. A third version is with a friend's small business, awaiting feedback; the app is not broadly released.</li>
-                                <li>Corrected a CI dependency gap that could report success after an upstream failure skipped the actual checks. Source change reviewed in September 2026.</li>
-                            </ul>
-                        </div>
-
-                        <div class="resume-entry">
-                            <h3><a href="/projects/dicee.html">Dicee</a> <span class="resume-entry__role">: an experiment in making a multiplayer game</span></h3>
-                            <p class="resume-entry__stack">Rust · WebAssembly · SvelteKit · Cloudflare Durable Objects · WebSockets</p>
-                            <ul>
-                                <li>Built and deployed a family multiplayer game with a Rust-to-WebAssembly rules engine, real-time state through Cloudflare Durable Objects and WebSockets, and a SvelteKit client.</li>
-                                <li>Public source and a live deployment demonstrate end-to-end delivery; traffic, performance, bundle-size, and current test-count claims remain withheld.</li>
-                            </ul>
-                        </div>
-                    </section>
-
-                    <section class="cv-block">
-                        <h2>Additional systems</h2>
+                        <h2>Other software</h2>
                         <ul class="cv-list">
-                            <li><strong>Agent-runtime experiments:</strong> Built Python/C request-guard and process-launch experiments with faulty senders, receiver-side checks, and paired event-order tests. Source and recorded bounded experiments support failure analysis; overall runtime acceptance remains open.</li>
-                            <li><strong>Fall course publishing:</strong> Built a registry-driven pipeline with isolated public output, checksummed manifests, and executable checks for broken links and accidental source publication.</li>
+                            <li><strong><a href="/projects/scopecam.html">ScopeCam</a>:</strong> Android microscope app in Kotlin and C++. The first signed build went out in June 2026. A third version is with a friend&rsquo;s small business, awaiting feedback.</li>
+                            <li><strong><a href="/projects/dicee.html">Dicee</a>:</strong> multiplayer browser game in Rust, SvelteKit and Cloudflare Durable Objects, made as an experiment and <a href="https://dicee.games/">online to try</a>.</li>
                         </ul>
                     </section>
-
                     <section class="cv-block">
-                        <h2>Upstream contribution</h2>
-                        <div class="resume-entry">
-                            <h3><a href="https://github.com/meridianlabs-ai/inspect_scout/pull/632" aria-label="Inspect Scout pull request on GitHub">Inspect Scout</a> <span class="resume-entry__role">: reliability correction, merged</span></h3>
-                            <p>Python correction for provider-error details lost between worker processes and the parent process, so information such as HTTP status and request ID survives a failure. I narrowed the change at the maintainers' request, and they reviewed and merged it.</p>
-                        </div>
-                    </section>
-
-                    <section class="cv-block">
-                        <h2>Technical skills</h2>
-                        <ul class="cv-list">
-                            <li><strong>Languages:</strong> Python, TypeScript, Rust, SQL, R, Bash, Kotlin, C/C++.</li>
-                            <li><strong>Contracts and controls:</strong> Zod, JSON Schema, OPA/Rego, OpenTofu, typed authorization, sandboxing, egress policy, provenance, and CI-enforced conformance checks.</li>
-                            <li><strong>Agent and evaluation systems:</strong> model and harness evaluation, evidence contracts, OpenAI-compatible gateways, provider routing, coding-agent workflows, and trace/provenance pipelines.</li>
-                            <li><strong>Infrastructure and data:</strong> PostgreSQL, Supabase, TimescaleDB, Redis, pgvector, Cloudflare Zero Trust, Hetzner, Proxmox, Docker, GitHub Actions, self-hosted runners, OpenTelemetry, Infisical, and 1Password.</li>
-                            <li><strong>Native and application systems:</strong> Android, Jetpack Compose, USB/UVC, JNI/NDK, CMake, and WebAssembly.</li>
-                            <li><strong>Mathematics and statistics:</strong> functional analysis, applied statistics, Wilson intervals, bootstrap confidence intervals, and paired sign tests.</li>
-                        </ul>
-                    </section>
-
-                    <section class="cv-block">
-                        <h2>Professional experience</h2>
-
+                        <h2>Experience</h2>
                         <div class="cv-entry">
                             <h3>Kenai Peninsula College, University of Alaska Anchorage</h3>
-                            <p class="cv-institution">Associate Professor of Mathematics (tenured), 2023-present</p>
-                            <p class="cv-details">Assistant Professor of Mathematics, 2017-2023 · Homer, Alaska</p>
+                            <p class="cv-institution">Associate Professor of Mathematics (tenured), 2023&ndash;present · Assistant Professor, 2017&ndash;2023</p>
                             <ul class="cv-list">
-                                <li>Teach mathematics and statistics, develop course materials, and communicate technical ideas to audiences with varied backgrounds.</li>
-                                <li>Developed a five-part introductory R module for applied statistics and online instructional materials for computational methods.</li>
-                                <li>Led statistical analysis for a peer-reviewed study of 1,593 children and adolescents, collaborating with physical therapy researchers.</li>
-                                <li>Contribute to institutional service and mathematics outreach.</li>
+                                <li>Teach mathematics and statistics, and write assessments and technical materials for students with varied preparation.</li>
+                                <li>Build and maintain course software, including an <a href="https://jjohnson-47.github.io/math251-fall2026-site/">interactive Calculus I site</a> for Fall 2026.</li>
+                                <li>Wrote tools that convert LaTeX materials for Blackboard Ultra, and a framework for embedding interactive math tools that Blackboard blocks.</li>
+                                <li>Developed a five-part introduction to R for applied statistics students with no technical-software experience.</li>
+                                <li>Led the statistical analysis for a peer-reviewed study of 1,593 children and adolescents, using R and SPSS.</li>
                             </ul>
                         </div>
                         <div class="cv-entry">
                             <h3>American University in Cairo</h3>
-                            <p class="cv-institution">Assistant Professor of Mathematics, 2014-2017</p>
-                            <p>Taught calculus, differential equations, and advanced undergraduate independent studies; contributed to curriculum development and external-review implementation.</p>
+                            <p class="cv-institution">Assistant Professor of Mathematics, 2014&ndash;2017</p>
+                            <ul class="cv-list">
+                                <li>Taught calculus through advanced courses and contributed to curriculum development.</li>
+                            </ul>
                         </div>
                         <div class="cv-entry">
                             <h3>University of Montana</h3>
-                            <p class="cv-institution">Post-doctoral Lecturer, 2013-2014 · Course Coordinator, 2013 · Graduate Teaching Assistant, 2008-2013</p>
-                            <p>Coordinated two statistics lectures serving 480 students, supervised lab instructors and graduate teaching assistants, and developed teaching materials. Conducted doctoral research in functional analysis and co-authored a peer-reviewed mathematics paper.</p>
+                            <p class="cv-institution">Post-doctoral Lecturer, August 2013&ndash;2014 · Course Coordinator, 2013 · Graduate Teaching Assistant, 2008&ndash;2013</p>
+                            <ul class="cv-list">
+                                <li>Coordinated two statistics lectures serving 480 students, and supervised lab instructors and graduate teaching assistants.</li>
+                            </ul>
                         </div>
-
+                        <div class="cv-entry">
+                            <h3>U.S. Peace Corps, South Africa</h3>
+                            <p class="cv-institution">School and Community Research Advisor, 2005&ndash;2007</p>
+                        </div>
                     </section>
-
                     <section class="cv-block">
                         <h2>Education</h2>
-                        <div class="cv-entry">
-                            <h3>Ph.D., Mathematical Sciences</h3>
-                            <p class="cv-institution">University of Montana, Missoula, MT · 2013</p>
-                            <p class="cv-details">Dissertation: <em>Peripherally-Multiplicative Spectral Preservers Between Function Algebras</em>.</p>
-                        </div>
-                        <div class="cv-entry">
-                            <h3>B.A., Mathematics</h3>
-                            <p class="cv-institution">Humboldt State University · 2004</p>
-                        </div>
+                        <ul class="cv-list">
+                            <li>Ph.D., Mathematical Sciences, University of Montana, 2013</li>
+                            <li>B.A., Mathematics, Humboldt State University, 2004</li>
+                        </ul>
                     </section>
-
-                    <section class="cv-block">
-                        <h2>Service</h2>
-                        <p>U.S. Peace Corps, Republic of South Africa, 2005-2007; MathCounts coaching; Economic Development Council, Homer, Alaska, 2020-2022.</p>
-                    </section>
-
                     <section class="cv-block">
                         <h2>Publications</h2>
-                        <div class="cv-entry">
-                            <p class="cv-publication">Cadieux, J. M., Pyhala, S. L., &amp; Johnson, J. V. (2023). Pediatric Walking Speed Normal Reference Values in a Local Population. <em>Pediatric Physical Therapy</em>, 35(3), 314-320. Led the statistical analysis.</p>
-                        </div>
-                        <div class="cv-entry">
-                            <p class="cv-publication">Johnson, J. V., &amp; Tonev, T. (2012). Spectral Conditions for Composition Operators on Algebras of Functions. <em>Communications in Mathematics and Applications</em>, 3(1).</p>
-                        </div>
+                        <ul class="cv-list">
+                            <li>Cadieux, Pyhala, Johnson. <a href="https://doi.org/10.1097/PEP.0000000000001015">Pediatric Walking Speed Normal Reference Values in a Local Population</a>. <em>Pediatric Physical Therapy</em>, 2023;35(3):314&ndash;320.</li>
+                            <li>Johnson and Tonev. Spectral Conditions for Composition Operators on Algebras of Functions. <em>Communications in Mathematics and Applications</em>, 2012;3(1).</li>
+                        </ul>
                     </section>
-
+                    <section class="cv-block">
+                        <h2>Tools</h2>
+                        <p>Python, TypeScript, SQL, R, Bash, Kotlin, C++, Rust, Docker, GitHub Actions</p>
+                    </section>
                 </div>
             </div>
         </section>

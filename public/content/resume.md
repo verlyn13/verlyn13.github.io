@@ -1,206 +1,78 @@
 # Jeffrey V. Johnson, Ph.D.
 
-**Mathematics professor building software with AI agents, and checking whether it works**
-
-Homer, Alaska · jeffrey@jvjohnson.dev · github.com/verlyn13 ·
-linkedin.com/in/drjeffreyjohnson
+Homer, Alaska · jeffrey@jvjohnson.dev · [jvjohnson.dev](https://jvjohnson.dev) ·
+[github.com/verlyn13](https://github.com/verlyn13) · [linkedin.com/in/drjeffreyjohnson](https://linkedin.com/in/drjeffreyjohnson)
 
 ## Summary
 
-Tenured mathematics professor who has spent the past several years building software, increasingly with AI agents. The work covers a native Android app, a multiplayer game, data pipelines, and tools for supervising coding agents: what they may do, what they cost, and whether the result is right. Background in published mathematical and statistical research, university teaching, and coordinating large courses. Interested in work on AI workflow design, cost management, testing and evaluation, or related research.
+Mathematics professor whose teaching has come to involve a good deal of software work: interactive course sites, publishing tools and learning-system fixes. That grew alongside a long-running independent interest in software, now centered on checking the work of AI coding agents. The software projects below are independent, unpaid work done alongside a full-time faculty position, with much of the code written by AI agents under supervision.
 
-## Agent-development infrastructure
+## AI and evaluation work
 
-Independent, unpaid projects developed alongside a full-time faculty
-appointment, using coding agents in implementation and test development.
+### [AI Suite](https://jvjohnson.dev/projects/ai-suite.html)
 
-### AI Suite
+*Python and TypeScript · Private source*
 
-**Python, TypeScript, SQL, shell | private source, public case study**
+- Supervises coding agents, accounts for the cost of each attempt, and saves the patch, test outcome and model usage separately. Used by one person.
+- Traced two failed grades to an import error in the grader. Both original repairs passed unchanged once it was fixed.
+- Ran the same four tests on seven saved repairs from four models, with a deliberately broken control. The control failed and every repair passed, so the tests could not rank the models and no ranking was reported.
 
-- Built supervised jobs that save each agent's patch, test outcome and model
-  usage separately, so a corrected grader can be rerun without paying for
-  another generation.
-- Traced two failed repairs to an import error in the grader; both passed
-  unchanged once it was fixed, and a deliberately broken control failed all
-  four tests.
-- Reserved funds before each model request and reconciled six paid calls
-  against reported usage and rates. Provider invoices were not checked.
-- Used by one person; not tested with a team.
+### [Evaluation methodology](https://github.com/verlyn13/eval-lab-methodology)
 
-[Case study](https://jvjohnson.dev/projects/ai-suite.html)
+*Python and Quarto · Public source*
 
-### Host Capability Substrate
+- Statistical and reporting tools for comparing coding agents, with a separate verifier that rejects missing, inconsistent or altered evidence. Published examples use synthetic data.
 
-**TypeScript, Zod, JSON Schema | public source**
+### [Inspect Scout fix](https://github.com/meridianlabs-ai/inspect_scout/pull/632)
 
-- Modeled host capabilities, authorization, policy decisions, and evidence as
-  explicit typed contracts, with schema and architecture checks.
-- Made execution contexts, scoped permissions, approvals, and evidence
-  provenance inspectable in the public model.
-- Evidence covers implemented contracts and source checks; organization-wide
-  runtime enforcement remains unestablished.
+*Python · Merged pull request, September 2026*
 
-[Capability contracts](https://github.com/jefahnierocks/host-capability-substrate)
+- Carries provider error details from failed scan workers back to the parent process. Narrowed at the maintainers' request, then merged. Coding-agent use was disclosed.
+- Filed a [standalone reproduction](https://github.com/UKGovernmentBEIS/inspect_ai/issues/5399) of a related bug in Inspect AI, which another contributor fixed.
 
-### Agentic Architecture Audit
+## Other software
 
-**Specification authoring, Python, JSON Schema | public source**
+- **[ScopeCam](https://jvjohnson.dev/projects/scopecam.html):** Android microscope app in Kotlin and C++. The first signed build went out in June 2026. A third version is with a friend's small business, awaiting feedback.
+- **[Dicee](https://jvjohnson.dev/projects/dicee.html):** multiplayer browser game in Rust, SvelteKit and Cloudflare Durable Objects, made as an experiment and [online to try](https://dicee.games/).
 
-- Authored an audit method that separates evidence collection from judgment
-  and produces structured findings.
-- Built a Python drift linter that binds derived documentation to specification
-  content and checks conformance, with negative self-tests.
-
-[Audit method and tooling](https://github.com/verlyn13/agentic-architecture-audit)
-
-### Governance and agent-control architecture
-
-**OpenTofu, OPA/Rego, TypeScript | anonymized private case study**
-
-- Designed a multi-repository architecture separating human decision rights,
-  agent permissions, identity and authorization, infrastructure controls,
-  runtime admission, and repository-local authority.
-- Modeled agent authority through mandate, available capability, and credential
-  reach, with structured handbacks for human judgment and privileged work.
-- Implemented selected policy-as-code, repository-governance, and drift controls.
-  Runtime admission is source-tested; this single-operator case study does not
-  establish organization-wide deployment or enterprise adoption.
-
-[Public case study](https://jvjohnson.dev/projects/governance-agent-control.html)
-
-## Selected applications and evaluations
-
-### ScopeCam
-
-**Kotlin, Jetpack Compose, C++/JNI, USB/UVC | private source**
-
-- Built a multi-module Android microscope application spanning camera discovery,
-  preview, photo/video capture, media review, native rendering, persistence,
-  and debug/QA telemetry.
-- Traced a camera-replug deadlock across Kotlin, JNI, and native teardown;
-  implemented bounded recovery and documented its resource-leak tradeoff after
-  timeout.
-- Delivered a first signed build in June 2026. A third version is with a friend's
-  small business, awaiting feedback; the app is not broadly released.
-- Corrected a CI dependency gap that could report success after an upstream
-  failure skipped the actual checks. Source change reviewed in September 2026.
-
-[Engineering case study](https://jvjohnson.dev/projects/scopecam.html)
-
-### Budget Triage
-
-**TypeScript, Hono, React, PostgreSQL | public snapshot; private development**
-
-- Built document-processing and review workflows that retain provenance,
-  use exact monetary arithmetic, and route uncertain extraction to human review.
-- Implemented context-specific data relationships with explicit transitions,
-  tenant checks, database row locks, and stale-update protection.
-- Diagnosed an authentication test that failed on database reuse, tracing the
-  interaction between rollback and persistent audit records.
-- Implemented synthetic known-answer and browser/API observation harnesses.
-  Recorded evidence covers bounded workflows; end-to-end financial
-  certification and production operation remain unestablished.
-
-[Public source snapshot](https://github.com/jefahnierocks/budget-triage)
-
-### Agentic-Coding Evaluation Lab
-
-**Python, Quarto, JSON contracts | public methodology and verifier prototype**
-
-- Built evaluation reporting and a separate verifier that recomputes a synthetic
-  `NOT_EVALUABLE` result and rejects missing, inconsistent, or altered evidence.
-- Distinguished framework verification from scientific findings: the public
-  sample does not establish a powered real-model comparison.
-
-[Methodology and verification code](https://github.com/verlyn13/eval-lab-methodology)
-
-### Additional systems
-
-- **Agent-runtime experiments:** built Python/C request-guard and process-launch
-  experiments with faulty senders, receiver-side checks, and paired event-order
-  tests. Source and recorded bounded experiments support failure analysis;
-  overall runtime acceptance remains open.
-- **Dicee:** built and deployed a multiplayer browser game using Rust/WebAssembly,
-  SvelteKit, Cloudflare Durable Objects, and WebSockets. [Live game](https://dicee.games/).
-- **Fall course publishing:** built a registry-driven pipeline with isolated
-  public output, checksummed manifests, and executable checks for broken links
-  and accidental source publication.
-
-## Upstream contribution
-
-### Inspect Scout reliability correction
-
-**Python, multiprocessing, pytest | merged upstream**
-
-Python correction for provider-error details lost between worker processes and the parent process, so information such as HTTP status and request ID survives a failure. I narrowed the change at the maintainers' request, and they reviewed and merged it.
-
-[Merged pull request](https://github.com/meridianlabs-ai/inspect_scout/pull/632)
-
-## Technical skills
-
-- **Languages:** Python, TypeScript/JavaScript, SQL, R, Bash, Kotlin, C++, Rust.
-- **Systems and data:** Android, JNI/NDK, PostgreSQL, Redis, Docker, Cloudflare,
-  GitHub Actions, OpenTelemetry.
-- **Verification and controls:** Zod, JSON Schema, OPA/Rego, OpenTofu, CI checks,
-  evidence provenance, negative controls, and prototype evaluation tooling.
-- **Agent-assisted engineering:** task decomposition, context preparation,
-  bounded delegation, implementation review, failure analysis, and validation
-  of agent-produced work.
-- **Research and communication:** functional analysis, applied statistics,
-  experimental design, technical writing, and cross-disciplinary teaching.
-
-## Professional experience
+## Experience
 
 ### Kenai Peninsula College, University of Alaska Anchorage
 
-**Associate Professor of Mathematics (tenured), 2023-present**
+Associate Professor of Mathematics (tenured), 2023–present · Assistant Professor, 2017–2023
 
-**Assistant Professor of Mathematics, 2017-2023**
-
-- Teach mathematics and statistics, develop course materials, and communicate
-  technical ideas to audiences with varied backgrounds.
-- Developed a five-part introductory R module for applied statistics and
-  online instructional materials for computational methods.
-- Led statistical analysis for a peer-reviewed study of 1,593 children and
-  adolescents, collaborating with physical therapy researchers using R and SPSS.
-- Contribute to institutional service and mathematics outreach.
+- Teach mathematics and statistics, and write assessments and technical materials for students with varied preparation.
+- Build and maintain course software, including an [interactive Calculus I site](https://jjohnson-47.github.io/math251-fall2026-site/) for Fall 2026.
+- Wrote tools that convert LaTeX materials for Blackboard Ultra, and a framework for embedding interactive math tools that Blackboard blocks.
+- Developed a five-part introduction to R for applied statistics students with no technical-software experience.
+- Led the statistical analysis for a peer-reviewed study of 1,593 children and adolescents, using R and SPSS.
 
 ### American University in Cairo
 
-**Assistant Professor of Mathematics, 2014-2017**
+Assistant Professor of Mathematics, 2014–2017
 
-- Taught mathematics from calculus through advanced courses; contributed to
-  curriculum development and external-review implementation.
+- Taught calculus through advanced courses and contributed to curriculum development.
 
 ### University of Montana
 
-**Post-doctoral Lecturer, 2013-2014; Course Coordinator, 2013; Graduate Teaching Assistant, 2008-2013**
+Post-doctoral Lecturer, August 2013–2014 · Course Coordinator, 2013 · Graduate Teaching Assistant, 2008–2013
 
-- Coordinated two statistics lectures serving 480 students; supervised lab
-  instructors and graduate teaching assistants and developed teaching materials.
-- Conducted doctoral research in functional analysis and co-authored a
-  peer-reviewed mathematics paper.
+- Coordinated two statistics lectures serving 480 students, and supervised lab instructors and graduate teaching assistants.
+
+### U.S. Peace Corps, South Africa
+
+School and Community Research Advisor, 2005–2007
 
 ## Education
 
-**Ph.D., Mathematical Sciences, University of Montana, 2013**
-
-Dissertation: *Peripherally-Multiplicative Spectral Preservers Between Function
-Algebras*.
-
-**B.A., Mathematics, Humboldt State University, 2004**
+- Ph.D., Mathematical Sciences, University of Montana, 2013
+- B.A., Mathematics, Humboldt State University, 2004
 
 ## Publications
 
-- Cadieux, J. M., Pyhala, S. L., & Johnson, J. V. (2023). Pediatric Walking
-  Speed Normal Reference Values in a Local Population. *Pediatric Physical
-  Therapy*, 35(3), 314-320. Led the statistical analysis.
-- Johnson, J. V., & Tonev, T. (2012). Spectral Conditions for Composition
-  Operators on Algebras of Functions. *Communications in Mathematics and
-  Applications*, 3(1).
+- Cadieux, Pyhala, Johnson. [Pediatric Walking Speed Normal Reference Values in a Local Population](https://doi.org/10.1097/PEP.0000000000001015). *Pediatric Physical Therapy*, 2023;35(3):314–320.
+- Johnson and Tonev. Spectral Conditions for Composition Operators on Algebras of Functions. *Communications in Mathematics and Applications*, 2012;3(1).
 
-## Service
+## Tools
 
-U.S. Peace Corps, Republic of South Africa, 2005-2007; MathCounts coaching;
-Economic Development Council, Homer, Alaska, 2020-2022.
+Python, TypeScript, SQL, R, Bash, Kotlin, C++, Rust, Docker, GitHub Actions
