@@ -4,8 +4,8 @@ type: page
 source_file: projects/governance-agent-control.html
 source_selector: main
 route: /projects/governance-agent-control.html
-content_hash: 06e3094663361459c4729dd651254155ab2f5ba2e82d0d5f51813fe68d626a95
-html_hash: d991f581d299b327cc31dbff7d550ff5c91314dd7c96bf762f41116724f6096a
+content_hash: 1767e0c03c108b9006f75a5adaee0158a55ff033f2b5b869a8332600f4320d81
+html_hash: 794daaca401f21ff4e3aec1bf97d1d87cf1e7a33b562d05c3df932cc6809ff63
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -41,7 +41,7 @@ Identity and runtime-admission layers are tested prototypes, not organization-wi
 
 ### Bounded authority and delegation
 
-- Effective agent authority is modeled as the intersection of role mandate, host capability, and credential reach.
+- Effective agent authority is modeled as the intersection of role mandate, available capability, and credential reach.
 - Shared standards cross boundaries through explicit restatement, preserving local authority instead of relying on inherited context.
 - Structured handbacks preserve scope, evidence references, validation, unresolved risks, and the next responsible actor without carrying secret values.
 
