@@ -4,8 +4,8 @@ type: page
 source_file: experience/index.html
 source_selector: main
 route: /experience/
-content_hash: cb154eb2c59f1e67a88f14ca9528442b15e26f47155e4a8ed6f39dc014d61663
-html_hash: 59963a2a06cf5c4a22fc6847a26e25cb19be5119ec7547db0d36a84c5cff0462
+content_hash: 869fd8893adef831acdaf8d5ffafaaaf792d1c2bee2119f52e4d9115344f1d1e
+html_hash: cba2d217a898e8f1c4b732b28acd35dc027de9c352aa02aff7a849b4875dc1bf
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -87,7 +87,7 @@ Missoula, Montana
 
 Ph.D. in Mathematical Sciences from the University of Montana in 2013, specializing in commutative Banach algebras. Published research in Communications in Mathematics and Applications. Presented at conferences. Six years of deep immersion in abstract mathematics.
 
-Instructor, 2008-2012; Post-doctoral Lecturer, 2012-2014. As Course Coordinator in 2013, I coordinated two introductory statistics lectures serving 480 students and supervised lab instructors and graduate teaching assistants.
+Instructor, 2008-2012; Post-doctoral Lecturer, 2013-2014. As Course Coordinator in 2013, I coordinated two introductory statistics lectures serving 480 students and supervised lab instructors and graduate teaching assistants.
 
 Summer programs included the AARMS mathematics institute in Fredericton, New Brunswick, with courses in algebraic topology and topological combinatorics.
 

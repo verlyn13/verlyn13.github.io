@@ -175,7 +175,7 @@ Python correction for provider-error details lost between worker processes and t
 
 ### University of Montana
 
-**Post-doctoral Lecturer, 2012-2014; Course Coordinator, 2013; Instructor, 2008-2012**
+**Post-doctoral Lecturer, 2013-2014; Course Coordinator, 2013; Instructor, 2008-2012**
 
 - Coordinated two statistics lectures serving 480 students; supervised lab
   instructors and graduate teaching assistants and developed teaching materials.
