@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ScopeCam: Private Android UVC Microscope Application | Jeffrey Johnson</title>
-    <meta name="description" content="A private proprietary Android/Kotlin/C++ application for UVC microscope workflows, now in its third version with a friend's small business, with its compatibility and recovery limits stated.">
+    <title>ScopeCam, an Android app for USB microscopes | Jeffrey Johnson</title>
+    <meta name="description" content="I built an Android app for a friend’s USB microscope. Here’s how I fixed a freeze when I unplugged the camera and plugged it back in.">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -15,8 +15,8 @@
     <link rel="canonical" href="https://jvjohnson.dev/projects/scopecam.html">
 
     <!-- Open Graph / LinkedIn Preview Tags -->
-    <meta property="og:title" content="ScopeCam: Private Android UVC Microscope Application">
-    <meta property="og:description" content="A private proprietary Android/Kotlin/C++ application for UVC microscope workflows, now in its third version with a friend's small business, with its compatibility and recovery limits stated.">
+    <meta property="og:title" content="ScopeCam, an Android app for USB microscopes">
+    <meta property="og:description" content="I built an Android app for a friend’s USB microscope. Here’s how I fixed a freeze when I unplugged the camera and plugged it back in.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jvjohnson.dev/projects/scopecam.html">
     <meta property="og:site_name" content="jvjohnson.dev">
@@ -25,8 +25,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Jeffrey V. Johnson portfolio">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="ScopeCam: Private Android UVC Microscope Application">
-    <meta name="twitter:description" content="A private proprietary Android/Kotlin/C++ application for UVC microscope workflows, now in its third version with a friend's small business, with its compatibility and recovery limits stated.">
+    <meta name="twitter:title" content="ScopeCam, an Android app for USB microscopes">
+    <meta name="twitter:description" content="I built an Android app for a friend’s USB microscope. Here’s how I fixed a freeze when I unplugged the camera and plugged it back in.">
     <meta name="twitter:image" content="https://jvjohnson.dev/og-default.png">
     <meta name="twitter:image:alt" content="Jeffrey V. Johnson portfolio">
 </head>
@@ -50,89 +50,28 @@
         </div>
 
         <article class="project-detail">
-            <div class="container">
-                <header class="project-header-detail">
-                    <p class="case-study-context">
-                        <a href="/projects/">Work</a> · Native Android and physical-device engineering
-                    </p>
-                    <h1>ScopeCam</h1>
-                    <p class="project-subtitle">Private Android UVC microscope application</p>
-                    <div class="project-meta">
-                        <span class="project-status development">Third version, awaiting feedback</span>
-                    </div>
-                </header>
+            <header>
+                <h1>ScopeCam</h1>
+                <p class="project-subtitle">An Android app for USB microscopes</p>
+            </header>
 
-                <section class="project-overview">
-                    <h2>Summary</h2>
-                    <p>ScopeCam is a private proprietary Android application and multi-module camera runtime for UVC USB microscope cameras. It combines a Jetpack Compose interface, Kotlin orchestration, and a C++/JNI camera engine.</p>
-                </section>
+            <p>A friend wanted to use a USB microscope with customers at his small business. I built ScopeCam so he could see the live picture on Android, take photos and record video.</p>
+            <p>Sometimes the app froze when I unplugged the camera and plugged it back in.</p>
 
-                <section class="project-context">
-                    <h2>Where it stands</h2>
-                    <p>Testing on a physical device verified recovery from a camera-replug deadlock without a new application-not-responding failure. I built the app for a friend whose small business planned to use it with customers. The first signed build went out in June 2026, and a third version is with him now. I am waiting for his feedback.</p>
-                </section>
+            <section>
+                <h2>Why the app froze</h2>
+                <p>Before the app could open the camera again, it had to stop the old preview. With the camera gone, the C++ code could wait forever for a USB transfer to finish.</p>
+                <p>I put a time limit on that wait. If the old preview won&rsquo;t stop, the app sets it aside and opens a fresh connection. The old one can still tie up resources until the app restarts.</p>
+                <p>When I repeated the test on a physical device, the picture came back and the app kept responding. I haven&rsquo;t tested a wide range of hardware.</p>
+            </section>
 
-                <section class="project-significance">
-                    <h2>Technical decision</h2>
-                    <p>The application separates Android UI and Kotlin orchestration from a C++/JNI camera engine. Debug and QA builds include local diagnostics, while release builds bind a no-op implementation instead of starting that service.</p>
-                </section>
+            <!-- @design-structure: scopecam -->
 
-                <section class="project-context">
-                    <h2>Current limit</h2>
-                    <p>The source is private and the application is not broadly released. Hardware coverage remains limited, and a timed-out camera recovery can still require a process restart.</p>
-                </section>
-
-                <!-- @design-structure: scopecam -->
-
-                <section class="project-architecture">
-                    <h2>Technical shape</h2>
-
-                    <div class="architecture-section">
-                        <h3>Android and native camera stack</h3>
-                        <ul>
-                            <li>Android, Kotlin, Jetpack Compose, and a foreground camera service.</li>
-                            <li>C++20 JNI/NDK engine built with CMake for ARM64 and ARMv7.</li>
-                            <li>Vendored <code>libusb</code>, <code>libuvc</code>, and <code>libjpeg-turbo</code> linked into the native engine.</li>
-                            <li>Room and MediaStore persistence with descriptor-first UVC handling.</li>
-                        </ul>
-                    </div>
-
-                    <div class="architecture-section">
-                        <h3>Scoped render-path optimization</h3>
-                        <p>An <code>AHardwareBuffer</code>-backed triple-buffer path uses EGLImage texture binding and fence synchronization to avoid an additional CPU copy between the native frame buffer and GPU texture. This is a boundary-specific optimization, not an end-to-end zero-copy claim.</p>
-                    </div>
-
-                    <div class="architecture-section">
-                        <h3>Evidence-oriented diagnostics</h3>
-                        <p>Debug and QA builds expose local telemetry, snapshots, and protected diagnostic actions. Release builds use a no-op implementation, so this is not a production REST-service claim.</p>
-                    </div>
-
-                    <div class="architecture-section">
-                        <h3>Specification and handback discipline</h3>
-                        <p>A repository operating contract separates source validation from physical-device evidence. Specialized workflows return explicit PASS or FAIL handbacks with the observation method, unresolved risks, and the next responsible actor, so a static check cannot silently stand in for USB negotiation or camera behavior.</p>
-                    </div>
-                </section>
-
-                <section class="project-technical-depth">
-                    <h2>What the work demonstrates</h2>
-                    <ul class="depth-list">
-                        <li>Native Android, Kotlin, C++, JNI, and NDK systems engineering.</li>
-                        <li>USB lifecycle and physical-device integration.</li>
-                        <li>Cross-boundary concurrency and teardown debugging.</li>
-                        <li>Specification-driven, cross-tool agent workflows with evidence-preserving handbacks.</li>
-                        <li>Evidence-oriented diagnostics and device verification.</li>
-                        <li>Staying with one real user's problem across three versions.</li>
-                    </ul>
-                </section>
-
-                <section class="project-links-footer" aria-label="What next">
-                    <h2>Interested in this work?</h2>
-                    <p>Happy to discuss the public-safe engineering case study, verification approach, and documented limits.</p>
-                    <div class="project-cta-actions">
-                        <a href="mailto:jeffrey@jvjohnson.dev?subject=ScopeCam" class="primary-link">Email me about this →</a>
-                    </div>
-                </section>
-            </div>
+            <section>
+                <h2>Where it stands</h2>
+                <p>I sent my friend the first signed build in June 2026. He has the third version now, and I&rsquo;m waiting to hear how it works for him. The source is private, and I haven&rsquo;t released the app widely.</p>
+                <p><a href="mailto:jeffrey@jvjohnson.dev?subject=ScopeCam">Email me about ScopeCam</a></p>
+            </section>
         </article>
     </main>
 
