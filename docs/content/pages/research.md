@@ -4,8 +4,8 @@ type: page
 source_file: research/index.html
 source_selector: main
 route: /research/
-content_hash: 7f66798229169fea68636c868b899df82ff95a9f56c4a34c627959c852900022
-html_hash: 2bf2fd2f0bfef377be3d1b45e2be1ace96e13f717d4cfcce0c72e49964e75393
+content_hash: 5b4ca3fe9d33af7d0a810ea11f424372b7042e349dc28c902d97c6a96e1a2a06
+html_hash: 56a92854bbea326d6084719a41ca2839d3c7dbf05607cae1dfb97e50b0f9e334
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -28,7 +28,7 @@ My current work asks how agent-assisted development can produce results that rem
 
 ## Public methods and implementations
 
-- [Agentic-Coding Evaluation Lab methodology](https://github.com/verlyn13/eval-lab-methodology): fail-closed evaluation contracts and a synthetic `NOT_EVALUABLE` result recomputed by a separate verifier in the same program.
+- [Agentic-Coding Evaluation Lab methodology](https://github.com/jefahnierocks/eval-lab-methodology): fail-closed evaluation contracts and a synthetic `NOT_EVALUABLE` result recomputed by a separate verifier in the same program.
 - [Agentic Architecture Audit](https://github.com/verlyn13/agentic-architecture-audit): a public specification and deterministic checks for testing whether agent-built systems conform to their declared architecture.
 
 ## Applied statistics publication
