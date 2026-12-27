@@ -86,7 +86,7 @@ and checksummed release packaging. Its value is in preserving structure and
 provenance across data processing; the private source and data are not public
 work samples.
 
-The [Agentic-Coding Evaluation Lab](https://github.com/verlyn13/eval-lab-methodology)
+The [Agentic-Coding Evaluation Lab](https://github.com/jefahnierocks/eval-lab-methodology)
 focuses on whether an experiment contains enough valid evidence to support a
 model-change decision. Its public methodology and verifier prototype preserve
 decision inputs and recompute a result from bound evidence. The synthetic

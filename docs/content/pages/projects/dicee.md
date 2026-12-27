@@ -4,8 +4,8 @@ type: page
 source_file: projects/dicee.html
 source_selector: main
 route: /projects/dicee.html
-content_hash: 3b7195d0ee867dded9b27a112dd708870d13f2b2aef5c240d731a494e3f9abe8
-html_hash: 12690502ce55bc910b328acf31adbc8661c8d782ada51e5d089f6f3b94cc62d4
+content_hash: 7ad6383e8783a7df3eed0e57327842f07db0673fdadf145068f2c386f7fd6f79
+html_hash: 4815324aa1690276e973cd8f29bb85a45c98561dd143a86fd83741882d090c61
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -31,7 +31,7 @@ The deployed system combines a SvelteKit interface with Cloudflare Durable Objec
 
 ## Strongest proof
 
-Both the [live deployment](https://dicee.games/) and the [public source](https://github.com/verlyn13/dicee) are available for review.
+Both the [live deployment](https://dicee.games/) and the [public source](https://github.com/jefahnierocks/dicee) are available for review.
 
 ## Technical decision
 
