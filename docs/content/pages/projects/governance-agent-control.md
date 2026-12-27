@@ -4,8 +4,8 @@ type: page
 source_file: projects/governance-agent-control.html
 source_selector: main
 route: /projects/governance-agent-control.html
-content_hash: 345bd1f83111184ca0a2ea1ebfde6663f1d2023e4af70ec02f76782227a7b336
-html_hash: edfb47cecd6faefc371b88f069a899e2bb9ef743ed0a3445ef4c7e3d6507a9cb
+content_hash: 6cf5a3a1adabaa7aeba1818c990bf11b419e4070133ba7f6fd3d82c0d45410dc
+html_hash: ebe95151939ab90646ade200af6985cc5ed61e8e18a389e6518f675cab22c2bd
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -13,7 +13,7 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 
 ← Back to work
 
-[Evidence](/#work) · Anonymized private case study
+[Work](/projects/) · Anonymized private case study
 
 # Governance and agent-control architecture
 

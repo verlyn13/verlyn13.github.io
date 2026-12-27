@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- source: ACTIVE-PROJECTS-PORTFOLIO.md; refreshed: 2026-12-27 -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Suite: checking the work of coding agents | Jeffrey Johnson</title>
+    <meta name="description" content="How I supervise coding agents: saving what each one changed, what it cost and whether the tests passed, with two worked examples and their limits.">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+    <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+    <link rel="stylesheet" href="/assets/jeffrey.css">
+
+    <link rel="canonical" href="https://jvjohnson.dev/projects/ai-suite.html">
+
+    <!-- Open Graph / LinkedIn Preview Tags -->
+    <meta property="og:title" content="AI Suite: checking the work of coding agents">
+    <meta property="og:description" content="How I supervise coding agents: saving what each one changed, what it cost and whether the tests passed, with two worked examples and their limits.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://jvjohnson.dev/projects/ai-suite.html">
+    <meta property="og:site_name" content="jvjohnson.dev">
+    <meta property="og:image" content="https://jvjohnson.dev/og-default.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jeffrey V. Johnson portfolio">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="AI Suite: checking the work of coding agents">
+    <meta name="twitter:description" content="How I supervise coding agents: saving what each one changed, what it cost and whether the tests passed, with two worked examples and their limits.">
+    <meta name="twitter:image" content="https://jvjohnson.dev/og-default.png">
+    <meta name="twitter:image:alt" content="Jeffrey V. Johnson portfolio">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <nav class="site-nav" aria-label="Main">
+        <div class="container">
+            <a href="/" class="nav-left">Jeffrey Johnson</a>
+            <ul class="nav-links">
+                <li><a href="/projects/" class="active">Work</a></li>
+                <li><a href="/experience/">Experience</a></li>
+                <li><a href="/cv.html">Resume</a></li>
+                <li><a href="/contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main id="main-content">
+        <article class="project-detail">
+            <header>
+                <h1>AI Suite</h1>
+                <p class="project-subtitle">How I check the work of coding agents</p>
+                <p class="project-facts">December 2026 &middot; Python, TypeScript, SQL and shell &middot; Private source, used by one person</p>
+            </header>
+
+            <p>I built AI Suite to supervise coding agents, account for each attempt and compare models on the same tasks. I designed the workflows, set the acceptance criteria and reviewed agent-assisted development alongside my work as a mathematics professor.</p>
+            <p>For a supervised job, I choose a code revision and a verification command. The suite saves the patch, test outcome and model usage separately. That lets me rerun a corrected grader on the same code without paying for another generation, and account for a run that produced no code.</p>
+
+            <section>
+                <h2>The grader failed before the tests ran</h2>
+                <p>A grader marked two proposed repairs as failures. I replayed the grading command and traced the problem to an import error. Once the grader could load the code, both original repairs passed unchanged.</p>
+                <p>I then ran the same four tests on all seven saved repairs, which came from four models.</p>
+                <table>
+                    <thead><tr><th scope="col">Input to the grader</th><th scope="col">Result across four tests</th></tr></thead>
+                    <tbody>
+                        <tr><td>Seven saved repairs</td><td>All four passed for every repair</td></tr>
+                        <tr><td>Deliberately broken control</td><td>All four failed</td></tr>
+                    </tbody>
+                </table>
+                <p>A separate attempt failed during extraction and produced no testable file.</p>
+                <p>I didn&rsquo;t rank the models. The control showed that these tests could catch a specific bug, but they couldn&rsquo;t tell the repairs apart. Now, before requesting another repair, I check that the grader can accept a known solution and reject a known fault.</p>
+            </section>
+
+            <section>
+                <h2>The cost of a second attempt</h2>
+                <p>I asked a coding agent to write a Python validator for request logs. On its first attempt, the model used its entire writing turn for reasoning. The provider recorded usage, but there was no file to review.</p>
+                <p>I made the brief more specific and allowed a longer response. The next attempt produced a module that passed 61 cases, including checks for malformed inputs and duplicate request fingerprints.</p>
+                <table>
+                    <thead><tr><th scope="col">Attempt</th><th scope="col">Paid calls</th><th scope="col">Result</th></tr></thead>
+                    <tbody>
+                        <tr><td>First</td><td>2</td><td>No file to review</td></tr>
+                        <tr><td>Second</td><td>3</td><td>Validator passed 61 cases</td></tr>
+                    </tbody>
+                </table>
+                <p>Five paid calls produced one working module. I recalculated the charges for those calls and one separate request from the reported usage and applicable rates, and all six matched the suite&rsquo;s records. I didn&rsquo;t check them against provider invoices.</p>
+            </section>
+
+            <section>
+                <h2>Engineering decisions</h2>
+                <ul>
+                    <li><strong>One job at a time.</strong> Interactive coding and supervised jobs share an accounting layer. The queue trades throughput for simpler recovery.</li>
+                    <li><strong>Money is reserved first.</strong> The suite checks permissions and reserves funds before sending a request. It calculates the charge from reported usage and flags incomplete records for review.</li>
+                    <li><strong>Retries are safe.</strong> If a reply is lost, I can look up the batch. An identical submission returns that batch, and different inputs under the same identifier are rejected.</li>
+                    <li><strong>Recovery was tested.</strong> In an isolated test after a partial write, the system rejected a conflicting retry. The original verdict survived an identical retry and two restarts.</li>
+                    <li><strong>Releases can be undone.</strong> I check the running service and its usage report together after a release, and keep the previous version available.</li>
+                </ul>
+            </section>
+
+            <section>
+                <h2>Limits</h2>
+                <p>One person runs this, and it hasn&rsquo;t been tested with a team. The examples are small and don&rsquo;t say which model is better. The <a href="https://github.com/verlyn13/eval-lab-methodology">evaluation method</a> is public and uses synthetic examples.</p>
+            </section>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p><a href="mailto:jeffrey@jvjohnson.dev">jeffrey@jvjohnson.dev</a> &middot; <a href="https://github.com/verlyn13">GitHub</a> &middot; <a href="https://linkedin.com/in/drjeffreyjohnson">LinkedIn</a></p>
+            <p>Homer, Alaska &middot; <a href="/research/">Research</a> &middot; <a href="/colophon.html">Colophon</a></p>
+        </div>
+    </footer>
+</body>
+</html>

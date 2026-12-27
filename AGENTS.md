@@ -2,7 +2,7 @@
 
 ## Project snapshot
 
-- **Purpose**: Academic and research-engineering portfolio for Dr. Jeffrey Johnson, centered on the specification, authority, environment, and verification foundations for reliable agent-assisted development; targeting research-engineering roles
+- **Purpose**: Personal site for Jeffrey Johnson: who he is, the projects worth reading, and a resume
 - **Stack**: Vanilla HTML/CSS, Vite 8 (build), Biome 2.5+ (lint/format), Node 24 (via mise)
 - **Production URL**: https://jvjohnson.dev
 - **Deployment**: GitHub Pages via Actions (auto-deploy on push to `main`)
@@ -25,8 +25,7 @@ design/
 tokens/                 # DTCG token sources; generated CSS is derived
 assets/
   jeffrey.css           # Single shared stylesheet (all CSS here)
-  menu.js               # Mobile nav toggle + active link state
-  copy-md.js            # Home-page copy-as-Markdown for the credentials bar
+  copy-md.js            # Copy-as-Markdown button on the resume
   experience.js         # Experience timeline navigation and active-state behavior
 public/content/         # Copy-ready Markdown served at /content/*.md (resume, research statement, summary)
   icons/                # Favicon and project icons (SVG)
@@ -99,16 +98,12 @@ mise run clean               # Remove dist/ and node_modules/
 
 ## Public narrative contract
 
-- Lead with the engineering foundation: typed contracts, bounded authority, reproducible tool and
-  runtime environments, deterministic gates, and evidence-preserving handbacks.
-- Present Host Capability Substrate, the anonymized governance architecture, and Agentic Architecture
-  Audit as foundation and public implementation evidence.
-- Present Eval Lab, Budget Triage, ScopeCam, data pipelines, Dicee, and other applications as proving
-  grounds for the method. Eval Lab is the evaluation specialization, not the universal flagship.
-- Treat AI and coding agents as instruments inside the system, never as the source of quality or a
-  substitute for the engineering contribution.
-- Keep research-engineering, model-evaluation, agent-systems, safeguards, and governance keywords in
-  targeted resume, footer, metadata, and search surfaces without using an unheld job title as identity.
+- Tell it plainly, in the first person: what happened, what was built, what is unfinished. Avoid
+  headline claims, stacked "I ..." statements and target job titles (ADR-0011).
+- Projects to read first, in order: AI Suite, ScopeCam, the Inspect Scout fix, the governance
+  experiment, Dicee. Keep `index.html` and `FEATURED` in `build-feed.mjs` in step.
+- State limits next to claims, once.
+- The governance case study stays anonymized.
 
 ## Boundaries (hard rules)
 
@@ -136,8 +131,7 @@ mise run clean               # Remove dist/ and node_modules/
 - Commit secrets, keys, or tokens
 - Modify `node_modules/`, `dist/`, or `package-lock.json` directly
 - Add JavaScript unless absolutely necessary (site is intentionally JS-minimal). Sanctioned
-  scripts: `assets/menu.js` (mobile nav), `assets/copy-md.js` (resume copy controls), and
-  `assets/experience.js` (timeline navigation and active state).
+  scripts: `assets/copy-md.js` (resume copy control) and `assets/experience.js` (timeline navigation and active state).
 - Disable Biome rules to silence errors
 - Break existing page URLs (they may be bookmarked or linked externally)
 - Add external font loading, tracking scripts, or heavy dependencies
@@ -178,7 +172,7 @@ mise run clean               # Remove dist/ and node_modules/
 ## Where to look first (triage map)
 
 - **Shared styles**: `assets/jeffrey.css`
-- **Mobile nav**: `assets/menu.js`
+- **Markdown copies, sitemap, llms.txt**: `scripts/build-discovery.mjs` (generated from built pages)
 - **Site structure/nav**: `index.html` (home), individual page headers
 - **Build config**: `vite.config.js` (entry points), `.mise.toml` (tasks)
 - **CI/CD**: `.github/workflows/deploy.yml`

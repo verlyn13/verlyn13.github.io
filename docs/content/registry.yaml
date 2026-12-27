@@ -9,6 +9,13 @@ pages:
     route: /404.html
     mode: pull_only
     two_way_regions: []
+  - id: page_ai-suite
+    file: pages/projects/ai-suite.md
+    source_file: projects/ai-suite.html
+    source_selector: main
+    route: /projects/ai-suite.html
+    mode: pull_only
+    two_way_regions: []
   - id: page_budget-triage
     file: pages/projects/budget-triage.md
     source_file: projects/budget-triage.html

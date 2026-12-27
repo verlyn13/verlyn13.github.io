@@ -49,6 +49,7 @@ export default defineConfig({
 
         // Projects
         'projects-index': resolve(import.meta.dirname, 'projects/index.html'),
+        'projects-ai-suite': resolve(import.meta.dirname, 'projects/ai-suite.html'),
         'projects-dicee': resolve(import.meta.dirname, 'projects/dicee.html'),
         'projects-maat': resolve(import.meta.dirname, 'projects/maat.html'),
         'projects-governance-agent-control': resolve(

@@ -4,8 +4,8 @@ type: page
 source_file: colophon.html
 source_selector: main
 route: /colophon.html
-content_hash: a82f397b0aad74cf333219fc9f222d895a8717b41121d5872f921a1f75a01f51
-html_hash: 9d1c5bbc496d64f7a0a37a0dc8421159bd7d1b80e4225846e1cb5ff26e5f26c4
+content_hash: fba8558a00ec1dd2ac5775a564e1b557c317cab5a41fff7227a3919a1bbcd02c
+html_hash: e445a70b44509b04ac12deccf964ae4d9599edd841219a2370d167b3d88bd8b3
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -62,3 +62,7 @@ The feed is a public artifact with a stable shape. Each record states what it is
 ## The feed is public
 
 The published feed is a dated, reviewed artifact, not a real-time stream. Read the raw JSON at [`/data/projects.json`](/data/projects.json).
+
+## For AI assistants
+
+The pages are plain HTML and need no JavaScript to read. Each build also writes a Markdown copy of every page at the same address with `.md` in place of `.html`, and lists them in [`/llms.txt`](/llms.txt). They are generated from the pages, so they say the same thing.

@@ -51,7 +51,7 @@ Prefer direct tool calls (Read, Glob, Grep) for targeted, known-path lookups.
 ## Project context
 
 Academic research portfolio — clarity, performance, and credibility above all.
-JS-minimal (only `assets/menu.js`), system fonts, single CSS file (`assets/jeffrey.css`).
+JS-minimal (`assets/copy-md.js`, `assets/experience.js`), system fonts, single CSS file (`assets/jeffrey.css`).
 See @AGENTS.md for design system, hard boundaries, and triage map.
 
 ## Automated hygiene — do NOT hand-maintain

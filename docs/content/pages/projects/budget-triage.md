@@ -4,8 +4,8 @@ type: page
 source_file: projects/budget-triage.html
 source_selector: main
 route: /projects/budget-triage.html
-content_hash: cbfc3aeb019e86641a2118f1beef68797559823393d98985f085a60fd6ad6d5b
-html_hash: a63141820a29e48c8eaa5a6b5a0e127d81f6ac052fb05f70eb2e453407011958
+content_hash: f408d14731420d3539a2bd1c8ac89cad86b69645013c3aa19f78c25c94a35c6b
+html_hash: 8bc39d5ee185afef3813120857abbb34a4a73469c537f37d28e3f4891ee333fa
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -13,7 +13,7 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 
 ← Back to work
 
-[Evidence](/#work) · Applied evidence engineering
+[Work](/projects/) · Applied evidence engineering
 
 # Budget Triage: financial evidence workbench
 
