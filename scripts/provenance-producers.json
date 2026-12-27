@@ -28,7 +28,11 @@
     "requireFeedFile": true,
     "surfaceGlobs": ["projects", "."],
     "leakChecks": {
-      "forbidStrings": ["The-Nash-Group", "Nash"],
+      "forbidWordHashes": [
+        "bb527b1ed178e754edcf9d9f6ec669b6d9f0a9e8133c97fd03ce76d69a05d6f3",
+        "b9536f2d013badd9299c6470d573c4d14ab38ca038d2648e23dc6236d49641d8",
+        "de0a6b971c1cf31bff0af595bae2a7653ba9c5d23d44fbefddcfeafeea6f35f8"
+      ],
       "requireAsOfMatchesFeed": true,
       "failIfDirtyTrue": true
     }

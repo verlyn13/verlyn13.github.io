@@ -112,7 +112,7 @@ Design intentionality is the differentiator — and much of it already lives in 
 ### 5.3 Publish-safety (projection rules)
 A field is emitted only if publish-safe for that project: selected by `tier.portfolioVisibility`, with
 **no private repo URLs, SHAs, secrets, or internal branch names**, and held to the leak gate's
-`forbidStrings`. `posture.allowsLive` describes evidence posture; `operationalState` describes current
+`forbidWordHashes`. `posture.allowsLive` describes evidence posture; `operationalState` describes current
 operation; `publicLinkable` independently controls deployment-link exposure. A production-live no-link
 system may be presented as operating without exposing a URL. The basket keeps private detail upstream.
 

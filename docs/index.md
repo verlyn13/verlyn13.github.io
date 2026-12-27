@@ -82,7 +82,7 @@ authority, which are historical handoffs, and where plans live.
 ### Content mirror (Markdown sidecar)
 
 - **Active (pull-only):** a committed Markdown mirror under `docs/content/` complements the
-  authoritative HTML — for portability, search, and downstream tooling. All 16 authored pages are
+  authoritative HTML — for portability, search, and downstream tooling. All 15 authored pages are
   mirrored (`projects/index.html` excluded as generated). Contract in `docs/markdown-mirror.md`;
   rationale in `docs/adr/0010-structured-markdown-mirror.md`.
 - **Model:** HTML is provenance. Sync is intentional and directional (`content:pull` / `push` /

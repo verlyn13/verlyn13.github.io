@@ -423,7 +423,7 @@ derives from the new `220°` accent; still ≥ 3:1 against `--paper`. Motion + p
    with the tokens per §1 tables; `2rem`→`--space-6` / `--section-gap` where appropriate.
 3. **Badge (§3):** delete `.status-badge`/`.tech-badge` rules; fold `.badge--*` into `.project-status`;
    fix per-project status classes — `dicee`→`.live`✓; `flux` "Production-live"→`.live`; each of
-   `scopecam / host-capability-substrate / maat / symmetry-groups / the-nash-group / budget-triage`
+   `scopecam / host-capability-substrate / maat / symmetry-groups / budget-triage`
    set to its true state (content pass).
 4. **Pill (§4):** introduce `.pill` base + `--primary`/`--accent`/`--sm`; alias existing classes.
 5. **Home hero (§7):** promote `.hero-title` to `--text-display`; trim competing lines; retire (or
