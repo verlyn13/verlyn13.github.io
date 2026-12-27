@@ -17,7 +17,7 @@ Mathematics professor whose teaching has come to involve a good deal of software
 - Traced two failed grades to an import error in the grader. Both original repairs passed unchanged once it was fixed.
 - Ran the same four tests on seven saved repairs from four models, with a deliberately broken control. The control failed and every repair passed, so the tests could not rank the models and no ranking was reported.
 
-### [Evaluation methodology](https://github.com/verlyn13/eval-lab-methodology)
+### [Evaluation methodology](https://github.com/jefahnierocks/eval-lab-methodology)
 
 *Python and Quarto · Public source*
 

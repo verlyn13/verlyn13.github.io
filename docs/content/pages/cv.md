@@ -4,8 +4,8 @@ type: page
 source_file: cv.html
 source_selector: main
 route: /cv.html
-content_hash: 0d0879b09d8391a754956068699a77117b784cf40b2bdca4461009ed55cac0e3
-html_hash: 5eb5576001a926505cafe9c832640ce3bbfa8908299d859b7c008e495be6b0c9
+content_hash: 90e54f2625adbe5689ad5121a0c3cc5f5e6d21b6f5994698df761f5aad38e89a
+html_hash: b1ee5a9fb2762c017e38dccd50439a4db703a3fe7c29d4477024db27a9787172
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -40,7 +40,7 @@ Python and TypeScript · Private source
 - Traced two failed grades to an import error in the grader. Both original repairs passed unchanged once it was fixed.
 - Ran the same four tests on seven saved repairs from four models, with a deliberately broken control. The control failed and every repair passed, so the tests could not rank the models and no ranking was reported.
 
-### [Evaluation methodology](https://github.com/verlyn13/eval-lab-methodology)
+### [Evaluation methodology](https://github.com/jefahnierocks/eval-lab-methodology)
 
 Python and Quarto · Public source
 
