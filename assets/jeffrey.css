@@ -1804,7 +1804,7 @@ th {
 @media print {
   @page {
     size: letter;
-    margin: 0.65in 0.7in;
+    margin: 0.5in 0.6in;
   }
 
   .site-nav,
@@ -1834,6 +1834,16 @@ th {
     box-shadow: none;
   }
 
+  main,
+  main p,
+  main li {
+    max-width: none;
+  }
+
+  main {
+    padding: 0;
+  }
+
   .cv-section {
     padding: 0;
   }
@@ -1848,23 +1858,24 @@ th {
   }
 
   .cv-block {
-    margin-bottom: var(--space-3);
-    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-2);
+    padding-bottom: 0;
+    border-bottom: none;
   }
 
   .cv-content p,
   .cv-content li {
     font-size: var(--text-xs);
     line-height: var(--lh-snug);
-    margin-bottom: var(--space-1);
+    margin-bottom: 0;
     orphans: 3;
     widows: 3;
   }
 
   .cv-content h2 {
     font-size: var(--text-lg);
-    margin: 0 0 var(--space-2);
-    padding-bottom: var(--space-1);
+    margin: 0 0 var(--space-1);
+    padding-bottom: 0;
   }
 
   .cv-content h3 {
@@ -1874,8 +1885,9 @@ th {
   }
 
   .resume-header {
+    padding-top: 0;
     border-bottom: 1px solid var(--ink-print);
-    padding-bottom: var(--space-2);
+    padding-bottom: var(--space-1);
     margin-bottom: var(--space-3);
   }
 
