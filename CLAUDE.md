@@ -14,7 +14,8 @@ Primary project contract: @AGENTS.md
 1. Read relevant files before proposing changes — never guess at structure.
 2. Broad docs/status/plan work starts with @docs/index.md.
 3. Non-trivial changes: plan mode → explore → written plan → implement.
-4. Verify with `mise run ci`; run `npm test` for feed/template/model changes.
+4. Edit the Work page in `projects/index.html`. Keep the featured order in sync with `index.html`.
+   After changing `<main>`, run `npm run content:pull` and review the mirror. Verify with `mise run ci`.
 5. Visual changes: run `mise run dev`, check both desktop and mobile (768px).
 
 ## Skills

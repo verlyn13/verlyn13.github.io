@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Colophon | Jeffrey Johnson</title>
-    <meta name="description" content="How this portfolio is published: the project feed is generated from a controlled source, validated for provenance and leaks, and deployed only after human review.">
+    <meta name="description" content="How I write the pages, check changes and publish this site on GitHub Pages.">
     <link rel="icon" href="/favicon.ico" sizes="any">
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
     <link rel="icon" href="/favicon-16x16.png" type="image/png" sizes="16x16">
@@ -13,8 +13,8 @@
     <link rel="canonical" href="https://jvjohnson.dev/colophon.html">
 
     <!-- Open Graph / LinkedIn Preview Tags -->
-    <meta property="og:title" content="Colophon | How this portfolio is published">
-    <meta property="og:description" content="How this portfolio is published: the project feed is generated from a controlled source, validated for provenance and leaks, and deployed only after human review.">
+    <meta property="og:title" content="Colophon | How I publish this site">
+    <meta property="og:description" content="How I write the pages, check changes and publish this site on GitHub Pages.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://jvjohnson.dev/colophon.html">
     <meta property="og:site_name" content="jvjohnson.dev">
@@ -23,8 +23,8 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Jeffrey V. Johnson portfolio">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Colophon | How this portfolio is published">
-    <meta name="twitter:description" content="How this portfolio is published: the project feed is generated from a controlled source, validated for provenance and leaks, and deployed only after human review.">
+    <meta name="twitter:title" content="Colophon | How I publish this site">
+    <meta name="twitter:description" content="How I write the pages, check changes and publish this site on GitHub Pages.">
     <meta name="twitter:image" content="https://jvjohnson.dev/og-default.png">
     <meta name="twitter:image:alt" content="Jeffrey V. Johnson portfolio">
 </head>
@@ -44,97 +44,26 @@
 
     <main id="main-content">
         <div class="back-nav">
-            <a href="/">← Back to Portfolio</a>
+            <a href="/">← Home</a>
         </div>
 
         <article class="colophon-page">
             <div class="container">
                 <header class="page-header">
                     <h1>Colophon</h1>
-                    <p class="page-subtitle">How this portfolio is published</p>
+                    <p class="page-subtitle">How I publish this site</p>
                 </header>
 
-                <p class="colophon-lead">The project index is built from a public JSON feed. A separate inventory repository produces and validates candidate feed updates. This website validates the accepted copy again, renders it at build time, and deploys only after operator review.</p>
+                <p class="colophon-lead">I write the pages in HTML. On the <a href="/projects/">Work page</a>, I pick the projects and write a short note about each one.</p>
 
                 <section class="colophon-block">
-                    <h2>The publishing pipeline</h2>
-                    <p>The current path is feed-only pull-request delivery. The producer prepares a candidate artifact; the operator reviews and merges any website update.</p>
-
-                    <figure class="pipeline">
-                        <figcaption class="sr-only">The publishing pipeline runs in three stages. Source: a controlled inventory is validated and a public feed candidate is generated. Delivery: a feed-only pull request is prepared when configured. Website: the operator reviews and merges the change, then the site validates, builds, and deploys it.</figcaption>
-                        <div class="pipeline-lane">
-                            <span class="pipeline-lane__label">Source of truth</span>
-                            <ol class="pipeline-track">
-                                <li class="pipeline-step">meta-inventory</li>
-                                <li class="pipeline-step">validate</li>
-                            </ol>
-                        </div>
-                        <div class="pipeline-lane">
-                            <span class="pipeline-lane__label">Delivery</span>
-                            <ol class="pipeline-track">
-                                <li class="pipeline-step">generate feed candidate</li>
-                                <li class="pipeline-step">feed-only pull request</li>
-                            </ol>
-                        </div>
-                        <div class="pipeline-lane">
-                            <span class="pipeline-lane__label">Public site</span>
-                            <ol class="pipeline-track">
-                                <li class="pipeline-step pipeline-step--gate">operator review</li>
-                                <li class="pipeline-step">validate and build</li>
-                                <li class="pipeline-step pipeline-step--live">jvjohnson.dev</li>
-                            </ol>
-                        </div>
-                    </figure>
-
-                    <p>The producer can open a draft feed-only pull request when its delivery target and credentials are configured. That is not an automatic publication path. Website checks cover provenance, disclosure boundaries, schema compatibility, formatting, tests, and the production build. Merging remains a deliberate operator action.</p>
+                    <h2>One page, two ways to read it</h2>
+                    <p>You can read the site without JavaScript. If you prefer plain text, the build makes a Markdown copy of each public page from the same HTML. You can find those copies in <a href="/llms.txt">the page list</a>.</p>
                 </section>
 
                 <section class="colophon-block">
-                    <h2>What the feed carries</h2>
-                    <p>The feed is a public artifact with a stable shape. Each record states what it is, how current it is, and where it came from.</p>
-
-                    <ul class="evidence-grid">
-                        <li class="evidence-card">
-                            <p class="evidence-card__label">Current live feed</p>
-                            <p class="evidence-card__value">Public JSON feed</p>
-                            <p class="evidence-card__note">Published at <a href="/data/projects.json"><code>/data/projects.json</code></a> with a versioned schema.</p>
-                        </li>
-                        <li class="evidence-card">
-                            <p class="evidence-card__label">Freshness</p>
-                            <p class="evidence-card__value">Dated records</p>
-                            <p class="evidence-card__note">Every record carries an <code>asOf</code> date. A newer accepted producer feed may remain pending until its separate website review is complete.</p>
-                        </li>
-                        <li class="evidence-card">
-                            <p class="evidence-card__label">Deployment gate</p>
-                            <p class="evidence-card__value">Merge to deploy</p>
-                            <p class="evidence-card__note">Feed delivery uses a separate pull request; merging it to the live site is a manual step.</p>
-                        </li>
-                        <li class="evidence-card">
-                            <p class="evidence-card__label">Current boundary</p>
-                            <p class="evidence-card__value">No automatic publication</p>
-                            <p class="evidence-card__note">Policy-based automatic publication is a possible future change, not current behavior.</p>
-                        </li>
-                    </ul>
-                </section>
-
-                <section class="colophon-block">
-                    <h2>Guarantees</h2>
-                    <ul class="guarantee-list">
-                        <li>The feed records whether its source was clean (<code>kbDirty: false</code>); a build from an unclean source is blocked.</li>
-                        <li>Every record is provenance-stamped with the exact source revision and the time it was generated.</li>
-                        <li>A provenance and leak check runs on every change before it can merge.</li>
-                        <li>Nothing reaches the live site without operator review. The merge is the gate.</li>
-                    </ul>
-                </section>
-
-                <section class="colophon-block">
-                    <h2>The feed is public</h2>
-                    <p>The published feed is a dated, reviewed artifact, not a real-time stream. Read the raw JSON at <a href="/data/projects.json"><code>/data/projects.json</code></a>.</p>
-                </section>
-
-                <section class="colophon-block">
-                    <h2>For AI assistants</h2>
-                    <p>The pages are plain HTML and need no JavaScript to read. Each build also writes a Markdown copy of every page at the same address with <code>.md</code> in place of <code>.html</code>, and lists them in <a href="/llms.txt"><code>/llms.txt</code></a>. They are generated from the pages, so they say the same thing.</p>
+                    <h2>How changes go live</h2>
+                    <p>I review changes in pull requests. GitHub Actions runs the tests and builds the site with Vite. When I merge a change into <code>main</code>, GitHub Actions builds the site again and publishes it on GitHub Pages.</p>
                 </section>
             </div>
         </article>

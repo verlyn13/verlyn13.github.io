@@ -15,7 +15,7 @@ alwaysApply: true
 
 ```bash
 mise run ci        # provenance + lint + format-check + conformance + build
-npm test           # feed-model and content-sync tests
+npm test           # content-sync tests
 mise run dev       # dev server at localhost:5173
 mise run build     # production build to dist/
 mise run lint:fix  # lint + auto-fix
@@ -58,5 +58,6 @@ Heading hierarchy must be continuous — never skip levels.
 - Build inputs → `vite.config.js` rollupOptions.input
 - CI/CD → `.github/workflows/deploy.yml`
 - Lint/format config → `biome.json`
-- Project pages → `projects/*.html`
+- Work page → `projects/index.html` (keep the featured order in sync with `index.html`)
+- Project details → `projects/*.html`
 - Safe sandbox (not deployed) → `experiments/`

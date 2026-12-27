@@ -2,6 +2,8 @@
 
 - Status: Proposed · Date: 2026-07-03
 
+> The handwritten Work page is now part of the mirror. See [ADR-0012](0012-handwritten-work.md).
+
 ## Context
 The site is hand-authored HTML (authoritative for authored pages) plus a feed-generated
 `/projects/` index (`build-feed.mjs` from `public/data/projects.json`, ADR-0009). We want a

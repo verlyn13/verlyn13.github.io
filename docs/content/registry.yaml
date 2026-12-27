@@ -93,6 +93,13 @@ pages:
     route: /projects/maat.html
     mode: pull_only
     two_way_regions: []
+  - id: page_projects
+    file: pages/projects/index.md
+    source_file: projects/index.html
+    source_selector: main
+    route: /projects/
+    mode: pull_only
+    two_way_regions: []
   - id: page_research
     file: pages/research.md
     source_file: research/index.html

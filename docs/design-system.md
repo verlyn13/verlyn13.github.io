@@ -3,8 +3,8 @@ title: jvjohnson.dev Design System
 category: design
 component: design-layer
 status: active
-version: 2.5.1
-last_updated: 2026-07-15
+version: 2.5.2
+last_updated: 2026-12-27
 tags: [design-system, css, design-tokens, components, accessibility, jeffrey-css]
 priority: high
 ---
@@ -124,9 +124,9 @@ hierarchy violation (see §5.1).
 Each entry lists the classes and the intent. Properties live in `assets/jeffrey.css`.
 
 ### 4.1 Navigation — `.site-nav`
-Sticky top bar; `.nav-left` brand, `.nav-links` list. Collapses to a hamburger (`.nav-toggle`,
-`.nav-toggle__bar`, `.nav-links--open`) at `≤768px` (toggled by `assets/menu.js`). `.back-nav` is the
-secondary "← back" bar on subpages.
+The sticky bar contains the name (`.nav-left`) and four links (`.nav-links`). At 768px and
+below it becomes static and the links can wrap under the name. Subpages use `.back-nav`
+for a return link.
 
 ### 4.2 Hero (home) — `.hero-home`
 - `.hero-home h1` — name, styled as a kicker (small, `--muted`).
@@ -196,39 +196,15 @@ primary action (§5.2). `.footer-links` is tokenized and in use on every subpage
 `.skip-link`, `.sr-only`, the global `:focus-visible` ring, the `prefers-reduced-motion` block, and the
 `@media print` block. See §7.
 
-### 4.10 Publishing pipeline & evidence (colophon) — `.pipeline`, `.evidence-grid`
-The `colophon.html` page ("how this portfolio is published") adds two token-only components:
-- **`.pipeline`** — a three-lane swimlane (`.pipeline-lane` + `.pipeline-lane__label` +
-  `.pipeline-track` of `.pipeline-step`s): source of truth → automation → public site. Steps connect
-  with a CSS `::before` arrow; lanes stack and steps wrap on mobile. The single **`.pipeline-step--gate`**
-  (human merge) is the page's one `--accent` use — the governance pivot; **`.pipeline-step--live`** marks
-  the live endpoint with an `--accent-2` border + `--green-bg` tint and `--ink` text (AA, see §9).
-- **`.evidence-grid`** / **`.evidence-card`** (`__label` / `__value` / `__note`) — compact factual cards
-  about the feed (2-up ≥600px, 1-up below). **`.guarantee-list`** is a checklist variant (✓ in `--ok`).
+### 4.10 Colophon
+`colophon.html` explains how the site is published. Use `.colophon-page` for the article,
+`.colophon-lead` for the introduction and `.colophon-block` for each section.
 
-The page is descriptive, not feed-coupled: it links the live `/data/projects.json` rather than mirroring
-volatile values (counts, SHAs, `asOf` dates). See `docs/adr/0008-colophon-publishing-system.md`.
-
-### 4.11 Project-intelligence surfaces (S1–S3) — `.portfolio-overview`, `.ds-row`, `.project-design-structure`
-The feed-driven **body of work** (`/projects/`, rendered at build time from `public/data/projects.json`
-via `build-feed.mjs`) plus a per-project panel. Token-only; the design proposal + measured AA table are
-`docs/project-intelligence-design-spec-2026-06-16.md`, the system `docs/project-intelligence.md`.
-- **S1 — `.portfolio-overview`** (`__lead` / `__metric` / `__methods` / `__methods-label`): a definitional
-  band ("N projects across M domains in K languages …") — counts as data (`--ink`, tabular figures), not a
-  stats hero. The "built continuously since `<year>`" clause and the methods line render only when the feed
-  provides `portfolio.firstActive` / `recurringMethods` (absent-tolerant).
-- **S2 — the body-of-work index** (`.dswork` / `.dswork__group` / `.ds-list` + the reusable **`.ds-row`**):
-  one project = one entry. `.ds-row__title` is the `--accent` link to the detail page (`--static` → `--ink`
-  when no page exists); `.ds-row__thesis` (`--ink`); `.ds-row__meta` of `.ds-row__facet` chips
-  (`domain · tech · status · year`, `--muted`; `--tech` in `--mono`). Entries are grouped by kind and
-  reverse-chronological inside each group. The index is a neutral breadth layer; the homepage owns the
-  editorial hierarchy. No card grid and no filter UI (§5.7).
-- **S3 — `.project-design-structure`** (spliced into `projects/*.html` at a `<!-- @design-structure -->`
-  marker by a Vite `transformIndexHtml` plugin; absent-tolerant): a **scope strip** (reuses
-  `.evidence-grid`), a **`.decision-list`** (`.decision` `__title`/`__summary`/`__source` — a hairline
-  list, NOT accent; source labels in `--mono`), and a zero-JS **`.activity-rail`** (a magnitude column plot
-  — `.activity-bar` bucketed into `--l1..l5` height classes to avoid inline styles; `--release` months in
-  `--accent-2`; a `role="img"` figure whose readable facts live in the `--mono` axis + the scope strip).
+### 4.11 Work lists
+Home and Work share `.work-list`. Each list item has a project heading and a short paragraph.
+Link the heading when there is a public page or source. A separate `.work-list__status`
+paragraph can state a limit or current status in smaller, muted text. A border separates
+adjacent items.
 
 ---
 
@@ -266,13 +242,10 @@ about this**, per-project `?subject=`) plus secondary `.section-link` pills (`�
 a live-site link where one exists). One filled action per band (§5.2); reuses the existing pill
 components — no new tokens.
 
-### 5.7 The dense grouped index (serious, not showy)
-A large body of work reads as a **dense, build-time-grouped index — not a card grid**: sections by kind,
-reverse-chron within, each item a one-line `.ds-row` with **printed** inline facets (no interactive filter
-UI at this scale — ~15–30 items). The grouping proves breadth; the uniform row skeleton across many
-entries proves method; the per-project page (and the S3 panel) carries depth on demand. Researched
-2026-06-16 (DeepMind / Karpathy / al-folio exemplars; Baymard / NN-g on filtering); rationale in
-`docs/project-intelligence-design-brief-2026-06-16.md`.
+### 5.7 Project order
+Keep the six featured projects in the same reading order on Home and Work. Write the additional
+entries under “Other projects” in `projects/index.html`. Give each a working public link and one
+plain sentence about what the project does.
 
 ---
 
@@ -284,22 +257,17 @@ entries proves method; the per-project page (and the S3 panel) carries depth on 
   gallery opts into the wider measure (ADR-0007).
 - The `.approach-grid` is single-column on mobile and **2-up at ≥769px** (flagship full-width). The
   earlier `minmax(320px, 1fr)` single-column behavior — and its `<410px` overflow — is retired.
-- The **body-of-work index** (`/projects/`) is a prose column at `--measure` (never `--measure-wide`); at
-  `≤480px` the `.ds-row__head` stacks (title → thesis → live), and the S3 `.activity-rail` keeps `1fr`
-  columns and simply narrows (bars stay ≥3px).
-- `≤768px`: nav collapses to the hamburger.
+- The lists on `/projects/` stay in one column at `--measure`. Headings and descriptions wrap
+  within the column.
+- At 768px and below the navigation becomes static and the links can wrap under the name.
 - Always verify changes at **desktop**, **768px**, and **360px** (`mise run dev`).
 
 ---
 
 ## 7. Accessibility contract (WCAG 2.1 AA)
 
-- **Contrast:** text ≥ 4.5:1 (≥ 3:1 for large text ≥ 24px / ≥ 18.66px bold). Measured pairings after
-  the refresh: claim **14.18**, kicker **5.12**, primary-CTA white-on-`--accent` **5.1**, "Now" label
-  **6.69**, "Now" line **12.78**. Project-intelligence (full table in the design
-  spec §7.1): `.ds-row__title` `--accent`-on-`--paper` **≈4.8**, decision/scope
-  `--ink`/`--muted` **14.2 / 5.1**; the `.activity-bar` tint is decorative — the
-  facts live in the `--mono` axis + the figure's `aria-label`.
+- **Contrast:** text needs at least 4.5:1 against its background, including links and muted
+  project status text. Large text (24px or 18.66px bold and above) needs at least 3:1.
 - **Status pills (`.project-status`, ~12px/600 → normal-text AA 4.5:1, not the 3:1 large-text
   floor):** the three previously-failing pills were repointed off shared semantic tokens onto
   pill-scoped ink tokens — lightness-only darkenings of each status hue, so `--accent` / `--ok` /
@@ -327,7 +295,7 @@ entries proves method; the per-project page (and the S3 panel) carries depth on 
 - `!important` (Biome `noImportantStyles`) or descending-specificity selectors (Biome
   `noDescendingSpecificity`); never disable a Biome rule to silence it.
 - Arbitrary px for spacing; raw colors for new work (use tokens).
-- Add JS beyond the approved `assets/menu.js`, `assets/copy-md.js`, and `assets/experience.js`
+- Add JS beyond the approved `assets/copy-md.js` and `assets/experience.js`
   assets without asking.
 
 **Ask first**
@@ -357,18 +325,8 @@ with `mise run ci` (lint + format-check + conformance + tokens-fresh + build).
   zero-diff; Claude Design reads them from the repo directly. A hex/`color()` transform for strict
   DTCG importers is a documented future option (`docs/adr/0001-dtcg-tokens.md`).
 - **Intentional — hero `h1` split** (§5.1): the name is a styled-down kicker; noted so it isn't "fixed".
-- **Intentional — `.pipeline-step--live` ≠ `.project-status.production`:** both use the `--green-bg` tint,
-  but the live pipeline chip uses `--ink` text (≈11:1) because it carries body-size text, while the
-  production pill uses pill-scoped `--green-ink` (4.79:1) for its ~12px text. Both AA; noted so the
-  divergence isn't "reconciled" away.
-- **Intentional — `.activity-bar` height via `--l1..l5` classes, not inline styles.** Bar height is
-  data-driven; bucketing magnitude into five percentage classes keeps the no-inline-`style` rule intact
-  (the one place graphical px appear — chart geometry — is flagged in the design spec §4.4).
-- **Intentional — `.ds-row__title--static`** (`--ink`, non-link) for feed entries without a detail page, so
-  the index never shows a false link affordance (~6 of 14 projects have detail pages today).
-- **Note — `/projects/index.html` is a build artifact**, generated by `build-feed.mjs` in `pre(dev|build)`
-  and **gitignored** (Biome `vcs.useIgnoreFile` skips it); the S3 panel is spliced by a Vite plugin. Feed
-  updates stay feed-only and the rendered surfaces can't drift from `projects.json`.
+- **Work page.** Edit `projects/index.html` and run `npm run content:pull` for the review copy.
+  The build derives the public `/projects/index.md` from the rendered page.
 
 ---
 
@@ -386,12 +344,9 @@ with `mise run ci` (lint + format-check + conformance + tokens-fresh + build).
 
 - Machine-readable spec: `design/DESIGN_SPEC.md`. Token sources: `tokens/*.tokens.json` → `assets/tokens.generated.css`.
 - Implementation: `assets/jeffrey.css` (component rules; `@import`s the generated tokens).
-- Mobile nav behavior: `assets/menu.js`; Experience timeline behavior: `assets/experience.js`.
+- Experience timeline behavior in `assets/experience.js`.
 - Project contract & boundaries: `AGENTS.md`, `CLAUDE.md`.
 - Editor rules: `.cursor/rules/css.mdc`, `.cursor/rules/html.mdc`, `.cursor/rules/project.mdc`.
-- Origin of the §5 patterns: `docs/landing-refresh-directive-2026-06-05.md`; the §5.7 grouped index:
-  `docs/project-intelligence-design-brief-2026-06-16.md`.
-- Project-intelligence: `docs/project-intelligence.md` (system),
-  `docs/project-intelligence-design-spec-2026-06-16.md` (design proposal + AA table),
-  `docs/adr/0009-project-intelligence-feed.md`, `docs/meta-inventory-website-contract.md`.
+- Earlier design patterns in `docs/landing-refresh-directive-2026-06-05.md`.
+- Project order and public Markdown copies in `docs/adr/0011-simpler-site.md` and ADR-0012.
 - Sandbox-only theme (not deployed): `experiments/themes/academic.css`.
