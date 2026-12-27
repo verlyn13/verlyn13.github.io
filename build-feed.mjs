@@ -55,11 +55,16 @@ const FEATURED = [
     status: 'Partly operating, partly prototype. Anonymized case study',
   },
   {
+    title: 'GODObang',
+    text: 'A fast arena shooter in the Godot engine, with bots, split screen and home-network play. My current experiment in making games.',
+    status: 'Playable and in active development. Private source, no public release',
+  },
+  {
     title: 'Dicee',
     href: '/projects/dicee.html',
     feedId: 'dicee',
-    text: 'A multiplayer dice game made for my family, with a Rust rules engine.',
-    status: 'Live. Public source',
+    text: 'An earlier game experiment that worked: multiplayer dice for my family, with a Rust rules engine.',
+    status: 'Online to try. Public source',
   },
 ]
 // Teaching and publications have their own pages (/experience/, /research/).
@@ -160,7 +165,7 @@ ${nav}
 
     <main id="main-content">
       <h1>Work</h1>
-      <p class="section-intro">Independent projects, built alongside a full-time faculty job. The first five are the ones to read.</p>
+      <p class="section-intro">Independent projects, built alongside a full-time faculty job. The first six are the ones to read.</p>
       <ul class="work-list">
 ${FEATURED.map(item).join('\n')}
       </ul>

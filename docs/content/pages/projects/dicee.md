@@ -4,8 +4,8 @@ type: page
 source_file: projects/dicee.html
 source_selector: main
 route: /projects/dicee.html
-content_hash: 7b896edaf30d494320aaef4accd2fdf3fec20511ca68868f5567dbead19b91e6
-html_hash: af35cc7a3c1fd864e19cba158264511469ef9dc5c4d594d6267e9ef691fca2dc
+content_hash: 3b7195d0ee867dded9b27a112dd708870d13f2b2aef5c240d731a494e3f9abe8
+html_hash: 12690502ce55bc910b328acf31adbc8661c8d782ada51e5d089f6f3b94cc62d4
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -40,6 +40,8 @@ The rules engine is written in Rust and compiled to WebAssembly, while Cloudflar
 ## Current limit
 
 The public evidence supports the architecture and live delivery. It does not establish traffic, latency, or general performance at scale.
+
+Dicee was an experiment in making my own game, to see whether it would work and how. It does work, but I don’t run it as a production service.
 
 ## Technical shape
 

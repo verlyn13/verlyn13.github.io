@@ -101,7 +101,7 @@ mise run clean               # Remove dist/ and node_modules/
 - Tell it plainly, in the first person: what happened, what was built, what is unfinished. Avoid
   headline claims, stacked "I ..." statements and target job titles (ADR-0011).
 - Projects to read first, in order: AI Suite, ScopeCam, the Inspect Scout fix, the governance
-  experiment, Dicee. Keep `index.html` and `FEATURED` in `build-feed.mjs` in step.
+  experiment, GODObang, Dicee. The games are experiments, not products. Keep `index.html` and `FEATURED` in `build-feed.mjs` in step.
 - State limits next to claims, once.
 - The governance case study stays anonymized.
 

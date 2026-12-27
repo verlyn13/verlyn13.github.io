@@ -4,8 +4,8 @@ type: page
 source_file: cv.html
 source_selector: main
 route: /cv.html
-content_hash: 4b4b9fc801bb0ba641fe78204173a58bfe17cd3bbf86560600b656466c067be4
-html_hash: 41cbce48d94a5287bb98523674bae808830527d94f9b4b1481df8a7abd9e4895
+content_hash: 266e928843e40000823e05e093c04ce25bbbefa83455e9a9368ffe3b23a4a6bd
+html_hash: 7ffe109d0ab1a3b85a5f302fc743c0ed84d17b4464cc2a572f5ac33afda563a8
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -101,7 +101,7 @@ Private Android · Kotlin · Jetpack Compose · C++20 · JNI/NDK · USB/UVC
 - Delivered a first signed build in June 2026. A third version is with a friend's small business, awaiting feedback; the app is not broadly released.
 - Corrected a CI dependency gap that could report success after an upstream failure skipped the actual checks. Source change reviewed in September 2026.
 
-### [Dicee](/projects/dicee.html) : representative delivered software
+### [Dicee](/projects/dicee.html) : an experiment in making a multiplayer game
 
 Rust · WebAssembly · SvelteKit · Cloudflare Durable Objects · WebSockets
 

@@ -10,7 +10,8 @@ The first big project outside teaching was an Android app for USB microscopes. M
 - [ScopeCam](https://jvjohnson.dev/projects/scopecam.html): an Android app for USB microscope cameras, in Kotlin and C++. A third version is with a friend's small business, awaiting feedback.
 - [Inspect Scout fix](https://github.com/meridianlabs-ai/inspect_scout/pull/632): a merged open-source contribution that preserves provider error details when a worker process fails.
 - [A governance experiment](https://jvjohnson.dev/projects/governance-agent-control.html): rules for people and AI agents turned into checks that run. Partly operating, partly prototype.
-- [Dicee](https://jvjohnson.dev/projects/dicee.html): a live multiplayer dice game with a Rust rules engine.
+- GODObang: a fast arena shooter in the Godot engine, with bots, split screen and home-network play. Current game project, in active development. Private source, no public release.
+- [Dicee](https://jvjohnson.dev/projects/dicee.html): an earlier game experiment that worked, a multiplayer dice game with a Rust rules engine. Online to try.
 
 ## Background
 

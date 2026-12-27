@@ -4,8 +4,8 @@ type: page
 source_file: index.html
 source_selector: main
 route: /
-content_hash: f49620beb46cec9994025554f8555a9c00d0949ed62f58eacb2edb4aad36ab9c
-html_hash: 85a950bb9cde570e333c566dc2b686db56f4629a659055a1e7c506e8d0027a4c
+content_hash: 5ba4d39d5dade9b6b1203d55349e741ad57a87991cf6efdddb48e62d7f481b8c
+html_hash: 5b502586b150d1483ff0f4845fcb47de33437baf8f6a615100a2d56f6839d441
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -25,7 +25,8 @@ Independent projects, built alongside a full-time faculty job. Each page says wh
 - [ScopeCam](/projects/scopecam.html) An Android app for USB microscope cameras, in Kotlin and C++. One hard bug was a freeze when the camera was unplugged and plugged back in. A third version is with a friend’s small business, and I’m waiting for feedback.
 - [Inspect Scout fix](https://github.com/meridianlabs-ai/inspect_scout/pull/632) A merged contribution to an open-source tool for analyzing AI agent transcripts. When a worker process fails, the provider’s error details now reach the person running the scan.
 - [A governance experiment](/projects/governance-agent-control.html) What changes when the rules for people and AI agents become checks that run. Some of the checks operate today, and others are still prototypes.
-- [Dicee](/projects/dicee.html) A multiplayer dice game made for my family, with a Rust rules engine. It’s live, and [anyone can play](https://dicee.games/).
+- GODObang My current game project: a fast arena shooter in the Godot engine, playable against bots, on a split screen or across a home network of Macs and a Windows PC. I make games to see whether they work and how they work, not to release them.
+- [Dicee](/projects/dicee.html) An earlier experiment in the same spirit, and it worked: a multiplayer dice game made for my family, with a Rust rules engine. It’s [online to try](https://dicee.games/).
 
 [All projects](/projects/)
 
