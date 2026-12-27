@@ -51,7 +51,7 @@ Two site-specific rules the auditor must respect:
 
 - **Page set (15 entry points, `vite.config.js`):** `index` · `cv` · `contact` · `colophon` ·
   `projects/index` *(generated)* · `experience/index` · `research/index` · 8 project details
-  (`budget-triage, flux, dicee, scopecam, maat, the-nash-group, host-capability-substrate,
+  (`budget-triage, flux, dicee, scopecam, maat, one since removed, host-capability-substrate,
   symmetry-groups`).
 - **Global nav (identical on every page):** `Jeffrey Johnson` (→`/`) · Approach (→`/#approach`) ·
   Work (→`/projects/`) · Experience · Research · CV · Contact. Mobile = same markup collapsed by
@@ -119,7 +119,6 @@ prioritized backlog (Issue · Evidence · Impact · Fix · Priority · Effort ·
 | `/projects/dicee.html` | Dicee - Multiplayer Game Engine \| Jeffrey Johnson | Dicee | — | Project detail | ✅ |
 | `/projects/scopecam.html` | ScopeCam — USB Microscope Camera App \| Jeffrey Johnson | ScopeCam | — | Project detail | ✅ |
 | `/projects/maat.html` | MAAT Framework - Research Foundation \| Jeffrey Johnson | MAAT Framework | — | Project detail | ✅ |
-| `/projects/the-nash-group.html` | The Nash Group - Distributed Architecture Foundation \| Jeffrey Johnson | The Nash Group | — | Project detail | ✅ |
 | `/projects/host-capability-substrate.html` | Host Capability Substrate - Capability-Boundary Research \| Jeffrey Johnson | Host Capability Substrate | — | Project detail | ⚠️ home labels it "HCS" |
 | `/projects/symmetry-groups.html` | Symmetry Groups - Creative Mathematical Visualization \| Jeffrey Johnson | Symmetry Groups | — | Project detail | ✅ |
 

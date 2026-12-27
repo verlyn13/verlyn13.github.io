@@ -1,10 +1,17 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
-import { buildViewModel, computePortfolio, feedEnvelopeErrors, readFeed } from './feed-model.mjs'
+import {
+  buildViewModel,
+  computePortfolio,
+  feedEnvelopeErrors,
+  hasForbiddenWord,
+  readFeed,
+} from './feed-model.mjs'
 
 const feed = readFeed()
 const model = buildViewModel(feed)
@@ -168,7 +175,7 @@ test('provenance CLI rejects an invalid feed when there are zero feed comments',
           feedPath: 'public/data/projects.json',
           requireFeedFile: true,
           surfaceGlobs: ['.'],
-          leakChecks: { forbidStrings: [], failIfDirtyTrue: true },
+          leakChecks: { forbidWordHashes: [], failIfDirtyTrue: true },
         },
       ])}\n`,
     )
@@ -328,4 +335,11 @@ test('fallback deployment count includes Dicee and Symmetry Groups but excludes 
   const candidateModel = buildViewModel(candidate)
   assert.equal(candidateModel.portfolio.deployedCount, 2)
   assert.equal(candidateModel.projects.find((project) => project.id === 'flux').live, null)
+})
+
+test('leak gate finds hashed words in any case and between separators', () => {
+  const hashes = [createHash('sha256').update('example').digest('hex')]
+  assert.equal(hasForbiddenWord('<a href="/The-EXAMPLE-Group">', hashes), true)
+  assert.equal(hasForbiddenWord('several examples', hashes), false)
+  assert.equal(hasForbiddenWord('example', []), false)
 })

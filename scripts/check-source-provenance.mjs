@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { feedEnvelopeErrors } from './feed-model.mjs'
+import { feedEnvelopeErrors, hasForbiddenWord } from './feed-model.mjs'
 
 // Generalized, multi-producer source/feed provenance + leak-pattern checker.
 // Producers are configured in scripts/provenance-producers.json. Two kinds:
@@ -146,12 +146,10 @@ function checkFeed(producer) {
   const byId = new Map(projects.map((p) => [p.id, p]))
   const feedDirty = Boolean(feed?.provenance?.kbDirty)
   const leak = producer.leakChecks ?? {}
-  const forbidStrings = leak.forbidStrings ?? []
+  const forbidWordHashes = leak.forbidWordHashes ?? []
 
-  for (const needle of forbidStrings) {
-    if (needle && feedText.includes(needle)) {
-      errors.push(`${producer.feedPath}: forbidden string "${needle}" present in feed data (leak)`)
-    }
+  if (hasForbiddenWord(feedText, forbidWordHashes)) {
+    errors.push(`${producer.feedPath}: forbidden word present in feed data (leak)`)
   }
 
   // Discover feed surfaces: files under surfaceGlobs that carry a feed comment.
@@ -161,13 +159,9 @@ function checkFeed(producer) {
     const html = readFileSync(path.join(root, relativePath), 'utf8')
     const matches = [...html.matchAll(FEED_COMMENT_PATTERN)]
 
-    // forbidStrings is a hard leak gate on every feed surface (rendered text).
-    for (const needle of forbidStrings) {
-      if (needle && html.includes(needle)) {
-        errors.push(
-          `${relativePath}: forbidden string "${needle}" present in a feed surface (leak)`,
-        )
-      }
+    // forbidWordHashes is a hard leak gate on every feed surface (rendered text).
+    if (hasForbiddenWord(html, forbidWordHashes)) {
+      errors.push(`${relativePath}: forbidden word present in a feed surface (leak)`)
     }
 
     for (const match of matches) {
