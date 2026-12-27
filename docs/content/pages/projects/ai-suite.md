@@ -4,8 +4,8 @@ type: page
 source_file: projects/ai-suite.html
 source_selector: main
 route: /projects/ai-suite.html
-content_hash: 97e5cecc9028cef960d4d85bcc85439f47377d945536e93c8d8ae04e97bed82a
-html_hash: 640cf23bce3604dc79fd21596f8468f018090150ea528d7bf283ec233fc56301
+content_hash: 1cfe60a0b1e2515c30faf11047665c57ab91624129c3bcd8c086baec30ce06c6
+html_hash: e8f776b4d1aa5012e8dc636ed38b0e37d8f3e5223944f6c0f9ee086e462277b9
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -59,4 +59,4 @@ Five paid calls produced one working module. I recalculated the charges for thos
 
 ## Limits
 
-One person runs this, and it hasn’t been tested with a team. The examples are small and don’t say which model is better. The [evaluation method](https://github.com/verlyn13/eval-lab-methodology) is public and uses synthetic examples.
+One person runs this, and it hasn’t been tested with a team. The examples are small and don’t say which model is better. The [evaluation method](https://github.com/jefahnierocks/eval-lab-methodology) is public and uses synthetic examples.
