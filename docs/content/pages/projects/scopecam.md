@@ -4,8 +4,8 @@ type: page
 source_file: projects/scopecam.html
 source_selector: main
 route: /projects/scopecam.html
-content_hash: 18ea7354eda6afed7844963d3003ea85ee597e544bffd1daa4122a5e8eaee9b4
-html_hash: 99df59655fce1a6572d2853a405fffbadc50130881b45b3af3b1755a1e192649
+content_hash: 30a52c2d3da9bd155a8a4fd55452f18eee12e2eb0e9cf2389202b6a122640714
+html_hash: 6279fa1b842da3c96954dc34d7bdfebda8b794e3a21b114f6f0c24d1ac28ec5b
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -18,6 +18,8 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 An Android app for USB microscopes
 
 A friend wanted to use a USB microscope with customers at his small business. I built ScopeCam so he could see the live picture on Android, take photos and record video.
+
+It's written in Kotlin with Jetpack Compose, and a C++ camera engine handles the USB video.
 
 Sometimes the app froze when I unplugged the camera and plugged it back in.
 
