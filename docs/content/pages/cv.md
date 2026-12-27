@@ -4,8 +4,8 @@ type: page
 source_file: cv.html
 source_selector: main
 route: /cv.html
-content_hash: 0e9718c892813b253bab110d7acfb948946d64cfbd4b18ec5d394f5adfa84b84
-html_hash: 8bb0e261fea38281a7759165825871902050f054189056d953e14b7b7795ddce
+content_hash: cbc8561a6853f32820fc580bf97cecaec70f7ff03ab76e6ab6fa5b16232a68d4
+html_hash: f3886c37ad0ba6977688f74e9b9df4808a28ac4913152319f4c2876c44d8741e
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -149,7 +149,7 @@ Taught calculus, differential equations, and advanced undergraduate independent 
 
 ### University of Montana
 
-Post-doctoral Lecturer, 2013-2014 · Course Coordinator, 2013 · Instructor, 2008-2012
+Post-doctoral Lecturer, 2013-2014 · Course Coordinator, 2013 · Graduate Teaching Assistant, 2008-2013
 
 Coordinated two statistics lectures serving 480 students, supervised lab instructors and graduate teaching assistants, and developed teaching materials. Conducted doctoral research in functional analysis and co-authored a peer-reviewed mathematics paper.
 
