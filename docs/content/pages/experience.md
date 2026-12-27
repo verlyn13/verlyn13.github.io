@@ -4,8 +4,8 @@ type: page
 source_file: experience/index.html
 source_selector: main
 route: /experience/
-content_hash: 1b4df35ecd5c3fe69e0aa6549e0f8015aeecc082714fa110bd4045c4b32136f0
-html_hash: 023f3ea884b8e654f1c4bf0bf03de53004440292545dc1c21475fe469156deda
+content_hash: 7cbf525e9f1f1bc97174d99b051ece3b4997fd4075d7579011b1eec0e0f04655
+html_hash: 26272b3601cb984d8637f69253226fea769e9827690d0203fa8812fa06a4a6e7
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
@@ -17,7 +17,7 @@ Mathematics · Software systems · Teaching
 
 Three threads. More than thirty years. Choose an era to explore.
 
-I started university as a computer science major before switching to mathematics. I am the first in my family to attend college. I earned a Ph.D. in mathematics, and I learned computer systems by building, breaking, and repairing my own machines. That started with an `autoexec.bat` mistake on our MS-DOS computer. I built my first computer in 1995 and have preferred to understand and configure my own systems since.
+I started university as a computer science major before switching to mathematics. I am the first in my family to attend college. I earned a Ph.D. in mathematical sciences, and I learned computer systems by building, breaking, and repairing my own machines. That started with an `autoexec.bat` mistake on our MS-DOS computer. I built my first computer in 1995 and have preferred to understand and configure my own systems since.
 
 The timeline traces three threads across more than thirty years: the **experiential** discipline of early labor, the **analytical** rigor of pure mathematics, and the **technical** work that now includes model evaluation, agent systems, applications, and infrastructure.
 
