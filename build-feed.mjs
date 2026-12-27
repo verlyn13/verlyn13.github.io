@@ -165,7 +165,7 @@ ${nav}
 
     <main id="main-content">
       <h1>Work</h1>
-      <p class="section-intro">Independent projects, built alongside a full-time faculty job. The first five are the ones to read.</p>
+      <p class="section-intro">Independent projects, built alongside a full-time faculty job. The first six are the ones to read.</p>
       <ul class="work-list">
 ${FEATURED.map(item).join('\n')}
       </ul>
