@@ -13,8 +13,8 @@
 index.html              # Portfolio home
 cv.html                 # Curriculum vitae
 contact.html            # Contact page
-colophon.html           # How this portfolio is published (publishing-system page)
-projects/               # Project detail pages (dicee, maat, scopecam, budget-triage)
+colophon.html           # How I publish this site
+projects/               # Handwritten Work index and project details
 experience/             # Experience section (braid timeline + era narratives)
 research/               # Research & publications
 docs/
@@ -48,7 +48,7 @@ mise run lint:fix            # Lint + auto-fix
 mise run format              # Format with Biome
 mise run format:check        # Check formatting (no write)
 mise run ci                  # Full CI: provenance + lint + format-check + conformance + build
-npm test                     # Feed-model unit tests (run for feed/template/model changes)
+npm test                     # Markdown sync tests
 mise run deploy              # Local deploy verification: lint + build + preview
 mise run clean               # Remove dist/ and node_modules/
 ```
@@ -56,7 +56,7 @@ mise run clean               # Remove dist/ and node_modules/
 ## Definition of done (DoD)
 
 - [ ] `mise run ci` passes (provenance + lint + format-check + conformance + build)
-- [ ] `npm test` passes for feed model, feed template, or project-intelligence changes
+- [ ] `npm test` passes and `npm run content:diff` shows no drift for edited pages
 - [ ] All HTML pages render correctly in dev server
 - [ ] New/changed pages added to `vite.config.js` input map
 - [ ] Responsive layout verified at desktop and mobile (768px breakpoint)
@@ -101,7 +101,9 @@ mise run clean               # Remove dist/ and node_modules/
 - Tell it plainly, in the first person: what happened, what was built, what is unfinished. Avoid
   headline claims, stacked "I ..." statements and target job titles (ADR-0011).
 - Projects to read first, in order: AI Suite, ScopeCam, the Inspect Scout fix, the governance
-  experiment, GODObang, Dicee. The games are experiments, not products. Keep `index.html` and `FEATURED` in `build-feed.mjs` in step.
+  experiment, GODObang, Dicee. The games are experiments, not products. Keep `index.html` and
+  `projects/index.html` in step. Write one sentence and check the public link for each item in
+  Other projects (ADR-0012).
 - State limits next to claims, once.
 - The governance case study stays anonymized.
 
@@ -115,7 +117,8 @@ mise run clean               # Remove dist/ and node_modules/
 - Maintain consistent page structure: site nav → main → footer; page-specific headers/heroes live inside
   `main` or the page-specific layout where already established.
 - Keep all styles in `assets/jeffrey.css` (single CSS file).
-- Update templates/scripts instead of generated output (`projects/index.html`, `dist/`).
+- Edit the HTML and run `npm run content:pull` after changes to `<main>`. Review the mirror in
+  `docs/content/`. The build writes public Markdown copies to `dist/`.
 
 ### Ask first
 
@@ -178,10 +181,8 @@ mise run clean               # Remove dist/ and node_modules/
 - **CI/CD**: `.github/workflows/deploy.yml`
 - **Lint/format rules**: `biome.json`
 - **Project pages**: `projects/*.html`
-- **Project-intelligence feed**: `docs/project-intelligence.md` (system) · `docs/meta-inventory-website-contract.md`
-  (cross-repo owner boundary) · `docs/adr/0008-*` (colophon) + `docs/adr/0009-*` (feed) · design brief/spec
-  `docs/project-intelligence-design-*-2026-06-16.md` · code `scripts/feed-model.mjs`, `build-feed.mjs`,
-  `scripts/design-structure.mjs`; `projects/index.html` is a gitignored build artifact
+- **Work page**: `projects/index.html` and [ADR-0012](docs/adr/0012-handwritten-work.md).
+  The build derives `/projects/index.md` from the page.
 - **Docs/status currentness**: `docs/index.md` distinguishes current operating docs from historical
   handoffs and dated baselines
 - **Experiments**: `experiments/` (not deployed, safe to iterate)

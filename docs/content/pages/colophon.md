@@ -4,65 +4,25 @@ type: page
 source_file: colophon.html
 source_selector: main
 route: /colophon.html
-content_hash: fba8558a00ec1dd2ac5775a564e1b557c317cab5a41fff7227a3919a1bbcd02c
-html_hash: e445a70b44509b04ac12deccf964ae4d9599edd841219a2370d167b3d88bd8b3
+content_hash: c31c7d1b84f34ae064a4d14a1b7860c8432750b12d0b0164ee818d957c8ce244
+html_hash: 0bc110fd2e16bb5e1c2417d12f357d93fef2711a618ee9533cf29a9d464bc00c
 normalizer_version: 1
 sync_direction: html_to_markdown
 protected_fields: [id, type, source_file, source_selector, normalizer_version]
 ---
 
-← Back to Portfolio
+← Home
 
 # Colophon
 
-How this portfolio is published
+How I publish this site
 
-The project index is built from a public JSON feed. A separate inventory repository produces and validates candidate feed updates. This website validates the accepted copy again, renders it at build time, and deploys only after operator review.
+I write the pages in HTML. On the [Work page](/projects/), I pick the projects and write a short note about each one.
 
-## The publishing pipeline
+## One page, two ways to read it
 
-The current path is feed-only pull-request delivery. The producer prepares a candidate artifact; the operator reviews and merges any website update.
+You can read the site without JavaScript. If you prefer plain text, the build makes a Markdown copy of each public page from the same HTML. You can find those copies in [the page list](/llms.txt).
 
-The publishing pipeline runs in three stages. Source: a controlled inventory is validated and a public feed candidate is generated. Delivery: a feed-only pull request is prepared when configured. Website: the operator reviews and merges the change, then the site validates, builds, and deploys it.
+## How changes go live
 
-Source of truth
-
-1. meta-inventory
-2. validate
-
-Delivery
-
-1. generate feed candidate
-2. feed-only pull request
-
-Public site
-
-1. operator review
-2. validate and build
-3. jvjohnson.dev
-
-The producer can open a draft feed-only pull request when its delivery target and credentials are configured. That is not an automatic publication path. Website checks cover provenance, disclosure boundaries, schema compatibility, formatting, tests, and the production build. Merging remains a deliberate operator action.
-
-## What the feed carries
-
-The feed is a public artifact with a stable shape. Each record states what it is, how current it is, and where it came from.
-
-- Current live feed Public JSON feed Published at [`/data/projects.json`](/data/projects.json) with a versioned schema.
-- Freshness Dated records Every record carries an `asOf` date. A newer accepted producer feed may remain pending until its separate website review is complete.
-- Deployment gate Merge to deploy Feed delivery uses a separate pull request; merging it to the live site is a manual step.
-- Current boundary No automatic publication Policy-based automatic publication is a possible future change, not current behavior.
-
-## Guarantees
-
-- The feed records whether its source was clean (`kbDirty: false`); a build from an unclean source is blocked.
-- Every record is provenance-stamped with the exact source revision and the time it was generated.
-- A provenance and leak check runs on every change before it can merge.
-- Nothing reaches the live site without operator review. The merge is the gate.
-
-## The feed is public
-
-The published feed is a dated, reviewed artifact, not a real-time stream. Read the raw JSON at [`/data/projects.json`](/data/projects.json).
-
-## For AI assistants
-
-The pages are plain HTML and need no JavaScript to read. Each build also writes a Markdown copy of every page at the same address with `.md` in place of `.html`, and lists them in [`/llms.txt`](/llms.txt). They are generated from the pages, so they say the same thing.
+I review changes in pull requests. GitHub Actions runs the tests and builds the site with Vite. When I merge a change into `main`, GitHub Actions builds the site again and publishes it on GitHub Pages.

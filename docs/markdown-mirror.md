@@ -3,8 +3,8 @@ title: Structured Markdown mirror — contract and normalization spec
 category: operations
 component: content-sync
 status: active
-version: 0.3.1
-last_updated: 2026-07-15
+version: 0.3.2
+last_updated: 2026-12-27
 tags: [content, markdown, sync, mirror, provenance]
 priority: high
 audience: coding agent + operator
@@ -22,9 +22,9 @@ Sync mode is decided per region by content shape, not per page.
 
 | Shape | Signature | Examples | Mode |
 |---|---|---|---|
-| Layout / data-shaped | class-bearing, design-meaningful wrappers | home `<main>`, `cv-entry`/`cv-institution`, `significance-grid`, `approach-card` | `pull_only` |
+| Layout / data-shaped | class-bearing, design-meaningful wrappers | home `<main>`, `.work-list` in `projects/index.html` | `pull_only` |
 | Prose section | flat `h2`/`p`/`ul` inside a classed section wrapper | dicee *Overview* / *Technical Depth* / *Development Context*, narrative prose | `two_way` (opt-in) |
-| Generated | build artifact from a data source | `projects/index.html` (from `public/data/projects.json`) | excluded |
+| Generated | public build output | `dist/projects/index.md` | excluded |
 
 Default is `pull_only`. A region becomes `two_way` only after it has markers and passes the
 round-trip proof (below).
@@ -96,9 +96,8 @@ protected_fields: [id, type, source_file, source_selector, normalizer_version]
 The normalization function is the crux of round-trip fidelity. v1 rules:
 
 - Extract the region named by `source_selector` (default `<main>`).
-- **Exclude** from both content and hash: site nav, footer, skip-link; and the existing
-  `<!-- source: … @sha -->`, `<!-- @design-structure: X -->`, and feed comments. These are
-  **preserved in place** on push.
+- The page mirror excludes navigation, the footer and the skip link outside `<main>`.
+  HTML comments, including source annotations, contribute neither text nor hash input.
 - Element mapping: `h1`–`h4` → `#`…`####`; `p` → paragraph; `ul`/`ol`/`li` → lists;
   `blockquote` → `>`; `pre`/`code` → code; inline `strong`/`em`/`a`/`code` preserved.
 - Collapse insignificant whitespace; normalize HTML entities to their text form; stable attribute
@@ -164,11 +163,13 @@ and resolved by an intentional `pull`/`push`. As of PR-2, `check` runs inside `m
 - **PR-0 (done):** ADR-0010 + this spec + `docs/content/README.md`. No code, no deps.
 - **PR-1 (done):** `scripts/sync-content.mjs` (`pull`/`diff`/`check`), `parse5`, `registry.yaml`,
   3 pages, `scripts/sync-content.test.mjs`. `check` not yet in CI.
-- **PR-2 (done):** the initial 15 authored pages mirrored (`projects/index.html` excluded as
-  generated); the registry now contains 16 after the anonymized governance route was added.
-  integrity `check` wired into `mise run ci`.
+- **PR-2 (done):** mirrored the initial 15 authored pages and added the integrity check to `mise run ci`.
 - **PR-3 (done):** first `two_way` region (`dicee.overview`) with content-sync markers, fail-closed
   `push` (constrained MD→HTML renderer), and round-trip idempotency tests.
+
+The registry now covers 17 authored pages, including `projects/index.html`. After editing the
+Work page, run `npm run content:pull` to refresh its review copy. The public `/projects/index.md`
+comes from `scripts/build-discovery.mjs`, which reads the built HTML.
 
 ## Tests
 

@@ -2,6 +2,8 @@
 
 - Status: Accepted · Date: 2026-06-16
 
+> The colophon remains. The feed description and diagram are retired. See [ADR-0012](0012-handwritten-work.md).
+
 ## Context
 The portfolio's project feed (`public/data/projects.json`, deployed at `/data/projects.json`) is
 generated from a controlled inventory and delivered through a governed pipeline: a scheduled job

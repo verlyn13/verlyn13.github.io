@@ -2,6 +2,8 @@
 
 - Status: Proposed · Date: 2026-12-27
 
+> An authored list in `projects/index.html` now replaces the feed. See [ADR-0012](0012-handwritten-work.md).
+
 ## Context
 The home page opened with a positioning claim and led with the projects that need the most
 explaining. The strongest recent work (AI Suite) was missing. Facts were repeated by hand in HTML,
