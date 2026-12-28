@@ -1,0 +1,90 @@
+WEBVTT
+
+00:00.178 --> 00:02.028 line:61% position:70% size:58%
+Here's the trick that makes this easy.
+
+00:02.318 --> 00:06.527 line:61% position:70% size:58%
+Every two-by-two square has
+exactly one top-left cell.
+
+00:06.817 --> 00:10.794 line:61% position:70% size:58%
+We'll call it the square's starting
+cell, and mark it with a dot.
+
+00:11.162 --> 00:15.770 line:61% position:70% size:58%
+That gives us our first rule: a
+square goes to its starting cell.
+
+00:16.473 --> 00:18.175 line:61% position:70% size:58%
+The second rule goes the other way.
+
+00:18.175 --> 00:21.282 line:61% position:70% size:58%
+If I erase the square,
+the dot is still here,
+
+00:21.282 --> 00:23.789 line:61% position:70% size:58%
+and since the size is fixed at two-by-two,
+
+00:23.898 --> 00:28.448 line:61% position:70% size:58%
+the dot tells us exactly where
+the square was: start at the dot,
+
+00:28.448 --> 00:31.215 line:61% position:70% size:58%
+and fill in two cells
+across and two cells down.
+
+00:31.285 --> 00:33.605 line:61% position:70% size:58%
+Each rule undoes the other: square to dot,
+
+00:33.605 --> 00:36.165 line:61% position:70% size:58%
+and dot back to the very same square.
+
+00:36.789 --> 00:39.683 line:61% position:70% size:58%
+So two different two-by-two
+squares can never share a dot,
+
+00:39.715 --> 00:42.481 line:61% position:70% size:58%
+because one dot rebuilds only one square.
+
+00:42.848 --> 00:46.155 line:61% position:70% size:58%
+But that only works once we fix the size,
+
+00:46.445 --> 00:49.764 line:61% position:70% size:58%
+because a bigger square can
+start in the very same cell.
+
+00:50.055 --> 00:54.617 line:61% position:70% size:58%
+With the size fixed, every two-by-two
+square gets exactly one dot,
+
+00:54.617 --> 00:58.286 line:61% position:70% size:58%
+and every cell where one can start
+gets exactly one square back.
+
+00:59.323 --> 01:04.100 line:61% position:70% size:58%
+Mathematicians call a perfect pairing
+like this a one-to-one correspondence,
+
+01:04.170 --> 01:08.598 line:57% position:70% size:58%
+and it means the number of squares
+equals the number of cells
+where a square can start.
+
+01:09.622 --> 01:12.561 line:61% position:70% size:58%
+Now let's slide the square
+into every spot where it fits,
+
+01:12.561 --> 01:15.057 line:61% position:70% size:58%
+and mark each starting cell as it lands.
+
+01:15.217 --> 01:19.272 line:61% position:70% size:58%
+One, two, three, four, five,
+six, seven, eight, nine.
+
+01:19.433 --> 01:23.835 line:61% position:70% size:58%
+That's nine squares, and nine
+dots: one dot for each square.
+
+01:25.079 --> 01:28.541 line:70% position:70% size:58%
+Here they are side by side, and
+no two squares share a dot.
