@@ -260,6 +260,15 @@ em {
   color: var(--muted);
 }
 
+.work-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-block: var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+}
+
 .location {
   color: var(--muted);
   font-size: var(--text-xs);
